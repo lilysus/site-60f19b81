@@ -1,0 +1,1462 @@
+{
+  "title": "吃药提醒：打开网页就能排好今天的药，到点响",
+  "description": "不用下载、不用注册。把常吃的药和每天的次数排进今天的时间表，到点收到提醒，点一下记下已吃或跳过，记录留在你手机上，还能打印给医生看。",
+  "brandName": "吃药提醒",
+  "domain": "site-60f19b81.shipsite-preview.dev",
+  "language": "zh",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "吃药提醒：网页排药定时，到点就提醒",
+    "description": "在浏览器里排好吃药时间表，到点提醒、一键导入日历，每次已吃或跳过都记在本机。免安装，不注册就能用。",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "吃药提醒",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "430d5f13fffc360247723a98c9bba42509a69526b822b4100ddbf983b7941dc6",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:af58ca2376de9778a09986c15ccc6810f78cff05170839ad1d5f27639b4c5e89",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-02"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "吃药提醒 免费吗？免费版够用，完整版 $3.99/月起",
+    "description": "免费版能排 6 种药、页面开着时到点提醒、打卡、导入日历。完整版 $3.99/月：关页也响的云端提醒、多设备同步、4 位家人协作、PDF 报表。",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "价格",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "b3b28599821437d1e65acb45b1cbf2f06b2be5f2b1ca502daf6dae776541a3b2",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:1522dcb6432f2c2ab74d7124016797f77b66aa12127cc24edc6cfaa8302b43ed",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-02"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "联系我们：写下你的问题，吃药提醒会回复",
+    "description": "用页面上的留言表单告诉吃药提醒：提醒没响、记录不对、完整版计费或删除数据的请求。写清时间、设备和期望结果，回复更快。",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "联系",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "17670097bd6dd75f7e744ef880a12140f3a137d4e92f84a789cf64d8864d92b4",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:da87f2fbe567f4c6e3dd43f169c265dfce1463ca70d2af37659cb5b8fb206a5e",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-02"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "隐私政策：服药数据默认只留在这台设备",
+    "description": "吃药提醒把药名、剂量和服药记录存在你浏览器的本机存储里；网页推送只发送提醒内容，不发送你的药单。说明存了什么、存多久、怎么删。",
+    "index": true,
+    "canonical": "/privacy/",
+    "navLabel": "隐私政策",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "c406ea98579b869baf73a653f7415674d3d659db6282915d4d96bdc5a6870f79",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:c3bd642bad2daf371142a61ac3185ee069d50659b3f58027f495f772f7012037",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-02"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "使用条款：这不是医疗器械，提醒不保证必达",
+    "description": "吃药提醒是帮你自己安排用药时间表的网页工具，不是医疗器械，也不提供医疗建议。了解免费与完整版的边界、提醒送不到的已知情况与责任范围。",
+    "index": true,
+    "canonical": "/terms/",
+    "navLabel": "使用条款",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "5ff28f4c1de78632ea262f16b9a849a267b4c278907364e1ab13f7e0334bb757",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:9714ac343d1b0684419a5302ae293564dd9aca88143bc47bce78d3625b701e41",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-02"
+  }
+],
+  "nav": [
+  {
+    "label": "吃药提醒",
+    "href": "/"
+  },
+  {
+    "label": "价格",
+    "href": "/pricing/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#14332e",
+  "surface": "#1e473f",
+  "text": "#f1ede2",
+  "accent": "#f2b33d",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "一整块深松色的场；首屏左一句话右一身工具，页面下方按访客的追问一段一段排开，每段左右交替换边，靠留白分开而不靠线。",
+  "navigationModel": "页眉左端标志加站名，三个链接紧贴其后，最右一个就是「开完整版」（文字链接，不做成实心按钮）；页眉直接坐在深松底色上，不加",
+  "heroComposition": "没有独立的营销首屏：页眉下的同一屏里，左栏是两行标题、一句话、一张 16:9 厨房照片和一行限制说明，右栏是一整块工具卡",
+  "radiusFamily": "12–16px：卡片 16，输入与按钮 10，剂量格与照片 10–12；同一容器内的内角比外角小 4–6px。",
+  "buttonGeometry": "48px 高、10px 圆角的矩形：主按钮蜜黄实心配深墨字，次按钮透明底加 2px 淡艾绿描边；文字动作用下划线、不画成",
+  "surfaceTreatment": "面靠明度分档：页面 #14332E → 页脚与卡片 #1E473F → 剂量格 #26544A → 确认后的格 #2F6",
+  "backgroundTexture": "没有纹理：整页同一块深松色，靠摄影的暖光与卡的明度差分层。",
+  "dataDisplay": "时间表按钟点纵向排列，时刻列左对齐、药名与剂量在中列、动作在右；时刻与次数用等宽数字（tabular-nums）；三列表",
+  "iconLanguage": "2px 圆头线条，只用五枚：药片、水杯、日历、铃、打印机，16–20px，颜色跟正文，永不放在色块里，也不做成贴纸。",
+  "sectionSequence": [
+    "tool",
+    "how-it-works",
+    "limits",
+    "who-runs-it",
+    "faq",
+    "next-step"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "新的一剂加入时，剂量格从上方 8px 落下并淡入，220ms，只动一次",
+    "点「已吃」时那一格换暖一档底色，左侧沿口滑出一条 3px 蜜黄竖条，260ms",
+    "下一剂时刻旁一枚 7px 蜜黄点，2.4s 呼吸一次，只在页面停着时动，减少动态时静止"
+  ],
+  "typeScale": 1.5,
+  "headingWeight": 600,
+  "headingCase": "none",
+  "contentMeasure": 48,
+  "maxWidth": 1200,
+  "colors": {
+    "background": "#14332e",
+    "surface": "#1e473f",
+    "text": "#f1ede2",
+    "accent": "#f2b33d",
+    "secondary": "#8fbfa8",
+    "gradient": {
+      "angle": 180,
+      "from": "#2f4230",
+      "to": "#575933"
+    },
+    "font": "\"Noto Sans SC\",\"PingFang SC\",\"Microsoft YaHei\",system-ui,sans-serif",
+    "headingFont": "\"Noto Serif SC\",\"Songti SC\",\"SimSun\",serif"
+  },
+  "variantDefaults": {
+    "tool": "一整块 #1E473F 的卡，内部 24px 内边距；输入两列、主按钮整行、提示一行、剂量格托盘、今日计数与两个导出动作",
+    "hero": "左对齐两行宋体标题、一句话、一张横幅照片、一行额度说明；不做居中大标题，不加徽章行，不复述工具卡里已有的数字。",
+    "media": "照片一律叠 14%–18% 深松色把暖光收进来，圆角 12，不加投影、不加边框、不套设备框。",
+    "cards": "行卡：标题在上、正文在下，靠 18px 间距分开，不加图标、不描边、不用三等分图标卡。",
+    "faq": "问题用正文大小的粗体、答案两行以内，两栏排布，行间靠留白不靠分隔线。"
+  },
+  "aestheticDirection": "深松墨药盒：深松色的一整块场、暖白宋体标题、蜜黄只标记「已吃」与「下一格」",
+  "customDialect": {
+    "space": {
+      "related": 0.9,
+      "group": 1.1,
+      "section": 1.35
+    },
+    "displayFloorBoost": 1.1,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 1,
+      "distance": 1,
+      "ease": "cubic-bezier(0.2,0.7,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "吃药提醒：打开网页就能排好今天的药",
+    "lede": "写药名、剂量和每天的时间，今天的时间表就按钟点排好；点一下记下已吃或跳过。"
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav",
+        "variant": "左侧标志加「吃药提醒」，三个链接成组贴在其后，最右一个文字链接「开完整版」",
+        "source": "tool"
+      },
+      {
+        "type": "row",
+        "variant": "首屏：左标题右工具，两栏高度对齐到卡片底边",
+        "children": [
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "hero",
+                "variant": "没有独立营销带：标题两行、一句话、一张 16:9 的厨房照片、一行限制说明",
+                "source": "tool",
+                "emphasis": "lead"
+              },
+              {
+                "type": "media",
+                "variant": "压在标题下的横幅照片，圆角 12，上方叠 14% 深松色",
+                "source": "tool"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "tool",
+                "variant": "一整块工具卡：药名／剂量／时间、主按钮、提醒一行、剂量格托盘、今日计数与两个导出动作",
+                "source": "tool",
+                "emphasis": "lead",
+                "capability": "med-schedule"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "variant": "第二段：三条提醒路径与各自上限",
+        "children": [
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "how-it-works"
+                  },
+                  {
+                    "type": "cards",
+                    "variant": "四条路径说明，标题在左、正文在右的两列行卡，不用图标",
+                    "source": "how-it-works"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "4:5 竖幅，左沿压一条 2px 蜜黄竖线",
+                    "source": "how-it-works"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "variant": "三列表：方式／什么时候响／需要你做什么，时刻类文字用等宽数字",
+            "source": "how-it-works",
+            "mobilePresentation": "cards"
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "variant": "第三段：边界，图在左文在右，与上一段左右相反",
+        "children": [
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "media",
+                "variant": "3:2 横幅，纸面是全页最亮的一块",
+                "source": "limits"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "prose",
+                "source": "limits"
+              },
+              {
+                "type": "cards",
+                "variant": "五条边界，一条一行，标题短句在前",
+                "source": "limits"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "variant": "第四段：谁在做这个工具",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "prose",
+                "source": "who-runs-it"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "media",
+                "variant": "1:1 方图，尺寸克制，不超过 320px",
+                "source": "who-runs-it"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "faq",
+        "variant": "一句话问题加短答，两栏排布，行间靠留白不靠线",
+        "source": "faq",
+        "collapse": "stack"
+      },
+      {
+        "type": "group",
+        "variant": "页尾回到工具：一句动词就是工具自己的动作",
+        "children": [
+          {
+            "type": "prose",
+            "source": "next-step"
+          },
+          {
+            "type": "actions",
+            "variant": "一个蜜黄主按钮式的页内链接「排好今天的药」，指回 #tool",
+            "source": "next-step"
+          }
+        ]
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav",
+          "source": "plans"
+        },
+        {
+          "type": "hero",
+          "variant": "两行标题与一句话，下面紧跟月付／年付切换，没有配图压在方案卡上方",
+          "source": "plans",
+          "emphasis": "lead"
+        },
+        {
+          "type": "actions",
+          "variant": "月付／年付两枚胶囊切换，选中态蜜黄实心，默认为月付",
+          "source": "plans",
+          "label": "计费周期"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "两张方案卡并排：免费版与完整版，各自大字价格、名额、三条要点与自己的动作；完整版带首期价与划线正价",
+                  "source": "plans"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "variant": "项目／免费版／完整版三列，数字与名额等宽，行距宽，靠底色的深浅区分两档",
+          "source": "comparison",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "faq",
+          "variant": "只讲付款、取消与退款，答案两行以内",
+          "source": "faq",
+          "collapse": "stack"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav",
+          "source": "what-to-write-about"
+        },
+        {
+          "type": "hero",
+          "variant": "一行标题与一段话，表单紧接在标题下方，不做配图首屏",
+          "source": "what-to-write-about",
+          "emphasis": "lead"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "alert",
+                  "variant": "状态行：发送中／已发送／发送失败，蜜黄左边条",
+                  "source": "what-to-write-about",
+                  "label": "留言状态"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "右侧窄栏，只写该带的信息与回复时间",
+                  "source": "what-to-write-about"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "steps",
+                  "variant": "三步，编号用正文大小的数字，不做装饰序号",
+                  "source": "how-to-send"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "5:3 横幅，圆角 12，只做调子不加字幕",
+                  "source": "how-to-send"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "variant": "三条帮不上的事，一行一条，标题短",
+          "source": "what-we-cannot-help"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav",
+          "source": "stored-on-device"
+        },
+        {
+          "type": "hero",
+          "variant": "文档标题与一段导语，左对齐，单栏阅读宽",
+          "source": "stored-on-device"
+        },
+        {
+          "type": "prose",
+          "source": "stored-on-device"
+        },
+        {
+          "type": "prose",
+          "source": "when-data-leaves"
+        },
+        {
+          "type": "prose",
+          "source": "reminders-and-permission"
+        },
+        {
+          "type": "prose",
+          "source": "how-long-and-delete"
+        },
+        {
+          "type": "prose",
+          "source": "your-choices"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav",
+          "source": "not-a-medical-device"
+        },
+        {
+          "type": "hero",
+          "variant": "文档标题与一段导语，单栏阅读宽",
+          "source": "not-a-medical-device"
+        },
+        {
+          "type": "prose",
+          "source": "not-a-medical-device"
+        },
+        {
+          "type": "prose",
+          "source": "reminders-not-guaranteed"
+        },
+        {
+          "type": "prose",
+          "source": "plans-and-billing"
+        },
+        {
+          "type": "prose",
+          "source": "your-responsibility"
+        },
+        {
+          "type": "prose",
+          "source": "independent-site"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav",
+          "variant": "左侧标志加「吃药提醒」，三个链接成组贴在其后，最右一个文字链接「开完整版」",
+          "source": "tool"
+        },
+        {
+          "type": "row",
+          "variant": "首屏：左标题右工具，两栏高度对齐到卡片底边",
+          "children": [
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "hero",
+                  "variant": "没有独立营销带：标题两行、一句话、一张 16:9 的厨房照片、一行限制说明",
+                  "source": "tool",
+                  "emphasis": "lead"
+                },
+                {
+                  "type": "media",
+                  "variant": "压在标题下的横幅照片，圆角 12，上方叠 14% 深松色",
+                  "source": "tool"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "tool",
+                  "variant": "一整块工具卡：药名／剂量／时间、主按钮、提醒一行、剂量格托盘、今日计数与两个导出动作",
+                  "source": "tool",
+                  "emphasis": "lead",
+                  "capability": "med-schedule"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "variant": "第二段：三条提醒路径与各自上限",
+          "children": [
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "group",
+                  "span": 6,
+                  "children": [
+                    {
+                      "type": "prose",
+                      "source": "how-it-works"
+                    },
+                    {
+                      "type": "cards",
+                      "variant": "四条路径说明，标题在左、正文在右的两列行卡，不用图标",
+                      "source": "how-it-works"
+                    }
+                  ]
+                },
+                {
+                  "type": "group",
+                  "span": 6,
+                  "children": [
+                    {
+                      "type": "media",
+                      "variant": "4:5 竖幅，左沿压一条 2px 蜜黄竖线",
+                      "source": "how-it-works"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "variant": "三列表：方式／什么时候响／需要你做什么，时刻类文字用等宽数字",
+              "source": "how-it-works",
+              "mobilePresentation": "cards"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "variant": "第三段：边界，图在左文在右，与上一段左右相反",
+          "children": [
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "3:2 横幅，纸面是全页最亮的一块",
+                  "source": "limits"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "limits"
+                },
+                {
+                  "type": "cards",
+                  "variant": "五条边界，一条一行，标题短句在前",
+                  "source": "limits"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "variant": "第四段：谁在做这个工具",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "who-runs-it"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "1:1 方图，尺寸克制，不超过 320px",
+                  "source": "who-runs-it"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "faq",
+          "variant": "一句话问题加短答，两栏排布，行间靠留白不靠线",
+          "source": "faq",
+          "collapse": "stack"
+        },
+        {
+          "type": "group",
+          "variant": "页尾回到工具：一句动词就是工具自己的动作",
+          "children": [
+            {
+              "type": "prose",
+              "source": "next-step"
+            },
+            {
+              "type": "actions",
+              "variant": "一个蜜黄主按钮式的页内链接「排好今天的药」，指回 #tool",
+              "source": "next-step"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [
+  {
+    "id": "contact-message",
+    "title": "联系留言",
+    "summary": "在浏览器里整理访客写下的留言（去首尾空白、合并连续空白），再由本页的联系表单送出，状态行说明是否已发送。",
+    "operation": "text-transform",
+    "params": {
+      "pipeline": [
+        "trim",
+        "collapse-whitespace"
+      ],
+      "sourceInput": "message"
+    },
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "留言先在本机整理，再交给本站表单投递；药名与服药记录不会随留言上传，除非访客自己写进去。",
+    "inputs": [
+      {
+        "id": "email",
+        "kind": "text",
+        "label": "回复用的邮箱",
+        "required": true
+      },
+      {
+        "id": "message",
+        "kind": "text",
+        "label": "留言",
+        "required": true
+      }
+    ],
+    "outputs": [
+      {
+        "kind": "text",
+        "label": "发送状态"
+      }
+    ],
+    "states": {
+      "idle": "表单空着，状态行不显示",
+      "working": "状态行写「正在发送…」",
+      "success": "状态行写「已发送，我们会在两个工作日内回复」",
+      "error": "状态行写「没有发出去，请再试一次，或检查网络后重发」",
+      "empty": "邮箱或留言缺失时，按钮不可用并在上方指出缺哪一项"
+    },
+    "validation": [
+      {
+        "id": "message-required",
+        "rule": "留言至少 10 个字",
+        "message": "再多写一句：设备、时间和你希望我们做什么。"
+      }
+    ],
+    "limits": {
+      "maxInputBytes": 20000,
+      "notes": "留言正文限 20000 字节"
+    },
+    "telemetry": [
+      "contact-submit"
+    ]
+  }
+],
+  "toolSpecs": [
+  {
+    "id": "med-schedule",
+    "title": "今天的用药时间表",
+    "jtbd": "把访客录入的药名、剂量与每天服药时间排成今天的用药时间表，到点用浏览器通知或导出的日历闹钟提醒，并把每次「已吃／跳过」写进本机记录、按周按药汇总成可打印的历史摘要。",
+    "inputs": [
+      {
+        "id": "med-name",
+        "kind": "text",
+        "label": "药名",
+        "placeholder": "例如：阿莫西林",
+        "required": true,
+        "typical": {
+          "kind": "text",
+          "profile": "一到六种常用药的中文通用名，二到八个字"
+        }
+      },
+      {
+        "id": "dose",
+        "kind": "text",
+        "label": "剂量",
+        "placeholder": "例如：0.5g，1片",
+        "required": true,
+        "typical": {
+          "kind": "text",
+          "profile": "剂量加片数，如「500 mg，1片」「10 ml」"
+        }
+      },
+      {
+        "id": "dose-time",
+        "kind": "text",
+        "label": "时间",
+        "placeholder": "08:00",
+        "required": true,
+        "typical": {
+          "kind": "text",
+          "profile": "24 小时制 HH:MM，一天一到四次"
+        }
+      }
+    ],
+    "output": {
+      "label": "今天的用药时间表",
+      "description": "按钟点从早到晚排列的剂量格，每一格渲染成「08:00 二甲双胍 500 mg，1片」并在右侧给出「已吃」「跳过」两个按钮；表下方一行「今日 x/y 已确认」；卡片底部有「导出日历文件（.ics）」与「打印历史摘要」两个动作，历史摘要按周、按药汇总本周确认次数。选择器：剂量格 [data-dose]，打卡按钮 [data-taken] 与 [data-skipped]，主按钮 [data-prima"
+    },
+    "acceptance": [
+      {
+        "id": "single-dose",
+        "given": {
+          "med-name": "阿莫西林",
+          "dose": "0.5g，1片",
+          "dose-time": "08:00"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "08:00"
+          },
+          {
+            "kind": "contains",
+            "value": "阿莫西林"
+          },
+          {
+            "kind": "contains",
+            "value": "0.5g"
+          },
+          {
+            "kind": "contains",
+            "value": "今日 0/1 已确认"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          }
+        ]
+      },
+      {
+        "id": "two-times",
+        "given": {
+          "med-name": "二甲双胍",
+          "dose": "500 mg，1片",
+          "dose-time": "08:00"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "08:00"
+          },
+          {
+            "kind": "contains",
+            "value": "20:30"
+          },
+          {
+            "kind": "contains",
+            "value": "今日 0/2 已确认"
+          }
+        ],
+        "actions": [
+          {
+            "do": "type",
+            "target": "[name=dose_time]",
+            "text": "20:30"
+          },
+          {
+            "do": "click",
+            "target": "再加一个时间"
+          },
+          {
+            "do": "click",
+            "target": "@primary"
+          }
+        ]
+      },
+      {
+        "id": "mark-taken",
+        "given": {
+          "med-name": "阿托伐他汀",
+          "dose": "20mg，1片",
+          "dose-time": "21:00"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "已吃"
+          },
+          {
+            "kind": "contains",
+            "value": "今日 1/1 已确认"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "click",
+            "target": "[data-taken]"
+          }
+        ]
+      },
+      {
+        "id": "mark-skipped",
+        "given": {
+          "med-name": "阿司匹林",
+          "dose": "100mg，1片",
+          "dose-time": "07:30"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "跳过"
+          },
+          {
+            "kind": "contains",
+            "value": "今日 1/1 已确认"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "click",
+            "target": "[data-skipped]"
+          }
+        ]
+      },
+      {
+        "id": "missing-name",
+        "given": {
+          "med-name": "",
+          "dose": "1片",
+          "dose-time": "08:00"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "先填药名，时间表才能排出来"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          }
+        ],
+        "expectedState": "error"
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "药名、剂量、时刻与打卡记录只写进这台浏览器本机的存储（IndexedDB／localStorage），不上传任何服务器；导出的 .ics 由浏览器自己生成后交给访客。"
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["把访客录入的药名、剂量与每天服药时间排成今天的用药时间表，到点用浏览器通知或导出的日历闹钟提醒，并把每次「已吃／跳过」写进本机记录、按周按药汇总成可打印的历史摘要。"],"requiresAuth":true,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","payment_platform"]},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "554156f4ae077cc54358b896eb594570e810ab8bc2fe015e4ffa3d2d85c08ca9",
+  "assetPlan": [
+  {
+    "path": "/images/hero-pill-organizer.jpg",
+    "subject": "",
+    "purpose": "",
+    "alt": "hero subject",
+    "source": "https://images.pexels.com/photos/27241051/pexels-photo-27241051.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/processed-with-vsco-with-a6-preset-27241051/",
+    "license": "pexels-license",
+    "attribution": "Rufina Rusakova via Pexels",
+    "kind": "decorative",
+    "role": "hero-subject",
+    "route": "/",
+    "sectionId": null,
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "裁成 16:9 的横条压在标题与一句话下面，右缘与工具卡左边线对齐；图上叠 14% 的 #14332E，让暖光落进深松色的场里；不画框、不加投影，圆角 12px。",
+    "shape": "16:9 横条，12px 圆角"
+  },
+  {
+    "path": "/images/section-calendar-phone.jpg",
+    "subject": "",
+    "purpose": "",
+    "alt": "section media",
+    "source": "https://images.pexels.com/photos/7623555/pexels-photo-7623555.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/a-person-using-a-smartphone-7623555/",
+    "license": "pexels-license",
+    "attribution": "Miriam Alonso via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "how-it-works",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "4:5 竖幅贴在右栏，四角 12px 圆角；左沿压一条 2px 蜜黄竖线，与剂量格里的下一剂标记呼应；整体压暗到能承接白色正文。",
+    "shape": "4:5 竖幅，12px 圆角"
+  },
+  {
+    "path": "/images/section-paper-log.jpg",
+    "subject": "",
+    "purpose": "",
+    "alt": "section media",
+    "source": "https://images.pexels.com/photos/7163950/pexels-photo-7163950.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/blue-pills-and-scrabble-tiles-on-a-planner-7163950/",
+    "license": "pexels-license",
+    "attribution": "Leeloo The First via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "limits",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "3:2 横幅放在左栏顶部，圆角 10px；只保留纸与笔的暖色，其余压到深松色里，让纸面成为这一段最亮的一块。",
+    "shape": "3:2 横幅，10px 圆角"
+  },
+  {
+    "path": "/images/section-caregiver-hands.jpg",
+    "subject": "",
+    "purpose": "",
+    "alt": "section media",
+    "source": "https://images.pexels.com/photos/11200116/pexels-photo-11200116.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/hands-holding-pills-and-box-11200116/",
+    "license": "pexels-license",
+    "attribution": "Towfiqu barbhuiya via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "who-runs-it",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "1:1 方图放在右栏底部，最大 320px，圆角 12px；不加字幕，不与正文争视线。",
+    "shape": "1:1 方图，12px 圆角，最大 320px"
+  },
+  {
+    "path": "/images/pricing-family-devices.jpg",
+    "subject": "",
+    "purpose": "",
+    "alt": "section media",
+    "source": "https://images.pexels.com/photos/6303540/pexels-photo-6303540.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/multiethnic-couple-browsing-smartphones-on-couch-6303540/",
+    "license": "pexels-license",
+    "attribution": "Klaus Nielsen via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/pricing/",
+    "sectionId": "plans",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "21:9 横幅压在方案卡上方，左右各留 48px 裁切余量，圆角 12px；图上叠 18% 深松色，卡片仍是第一眼的东西。",
+    "shape": "21:9 横幅，12px 圆角"
+  },
+  {
+    "path": "/images/contact-desk-writing.jpg",
+    "subject": "",
+    "purpose": "",
+    "alt": "section media",
+    "source": "https://images.pexels.com/photos/1181644/pexels-photo-1181644.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/grayscale-photography-of-a-woman-working-in-front-of-laptop-1181644/",
+    "license": "pexels-license",
+    "attribution": "Christina Morillo via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/contact/",
+    "sectionId": "how-to-send",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "5:3 横幅放在这一步说明的右侧，圆角 12px，压 16% 深松色；不加字幕，只做这一段的气氛。",
+    "shape": "5:3 横幅，12px 圆角"
+  },
+  {
+    "path": "/images/entities/remind-inpage.svg",
+    "subject": "",
+    "purpose": "",
+    "alt": "entity icon",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "remind-inpage",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/remind-ics.svg",
+    "subject": "",
+    "purpose": "",
+    "alt": "entity icon",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "remind-ics",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/remind-homescreen.svg",
+    "subject": "",
+    "purpose": "",
+    "alt": "entity icon",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "remind-homescreen",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cmp-price.svg",
+    "subject": "",
+    "purpose": "",
+    "alt": "entity icon",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cmp-price",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cmp-medications.svg",
+    "subject": "",
+    "purpose": "",
+    "alt": "entity icon",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cmp-medications",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cmp-close-push.svg",
+    "subject": "",
+    "purpose": "",
+    "alt": "entity icon",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cmp-close-push",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cmp-devices.svg",
+    "subject": "",
+    "purpose": "",
+    "alt": "entity icon",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cmp-devices",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cmp-caregivers.svg",
+    "subject": "",
+    "purpose": "",
+    "alt": "entity icon",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cmp-caregivers",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cmp-profiles.svg",
+    "subject": "",
+    "purpose": "",
+    "alt": "entity icon",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cmp-profiles",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cmp-history.svg",
+    "subject": "",
+    "purpose": "",
+    "alt": "entity icon",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cmp-history",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cmp-pdf.svg",
+    "subject": "",
+    "purpose": "",
+    "alt": "entity icon",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cmp-pdf",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cmp-free-result.svg",
+    "subject": "",
+    "purpose": "",
+    "alt": "entity icon",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cmp-free-result",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#14332E;--surface:#1E473F;--surface-2:#26544A;--surface-3:#2F6457;--text:#F1EDE2;--muted:#8FBFA8;--accent:#F2B33D;--accent-ink:#14332E;--field:#123029;--field-line:#7FA99A;--line:rgba(241,237,226,.13);--radius-card:16px;--radius-control:10px;--radius-cell:10px;--space-related:8px;--space-group:18px;--space-section:clamp(40px,6vw,80px);--container:1200px;--measure:36em;--font-display:\"Noto Serif SC\",\"Songti SC\",\"SimSun\",serif;--font-text:\"Noto Sans SC\",\"PingFang SC\",\"Microsoft YaHei\",system-ui,sans-serif}\nhtml{background:var(--background)}\nbody{margin:0;background:var(--background);color:var(--text);font-family:var(--font-text);font-size:17px;line-height:1.8;overflow-wrap:anywhere}\nh1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.34;text-wrap:balance;margin:0;letter-spacing:0}\np{margin:0;text-wrap:pretty}\na{color:inherit}\n.container{max-width:var(--container);margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}\n.prose{max-width:var(--measure)}\n.section{padding-block:var(--space-section)}\n:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}\ninput,select,textarea,button{font-family:inherit;font-size:16px}\ninput[type=text],input[type=email],input[type=time],select,textarea{min-height:48px;padding:12px 14px;border:1.5px solid var(--field-line);border-radius:var(--radius-control);background:var(--field);color:var(--text)}\ninput:hover,select:hover,textarea:hover{border-color:#A8C1B5}\ninput:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-color:var(--accent)}\ninput:disabled,select:disabled,textarea:disabled{color:var(--muted);border-color:rgba(143,191,168,.35)}\n.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border:0;border-radius:var(--radius-control);font-weight:500;cursor:pointer;transition:background-color .18s ease,color .18s ease,border-color .18s ease}\n.btn-primary{background:var(--accent);color:var(--accent-ink)}\n.btn-primary:hover{background:#FFC961}\n.btn-primary:active{background:#DBA031}\n.btn-primary[aria-disabled=true]{background:rgba(242,179,61,.30);color:var(--text);cursor:default}\n.btn-secondary{background:transparent;color:var(--text);border:2px solid var(--field-line)}\n.btn-secondary:hover{background:rgba(143,191,168,.15);border-color:var(--text)}\n.btn-secondary:active{background:rgba(20,51,46,.85)}\n.qlink{display:inline-flex;align-items:center;min-height:24px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}\n.qlink:hover{color:var(--text)}\n.num{font-variant-numeric:tabular-nums}\n.table{border-collapse:collapse;width:100%}\n.table th,.table td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}\n.table th{color:var(--muted);font-weight:500}\n@media (max-width:900px){.table,.table thead,.table tbody,.table tr,.table th,.table td{display:block}.table thead{display:none}.table tr{padding:12px 0;border-bottom:1px solid var(--line)}}\n@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "contact-message",
+    "med-schedule"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap"],
+  "ogImage": "/images/hero-pill-organizer.jpg",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "这个工具",
+    "links": [
+      {
+        "label": "吃药提醒",
+        "href": "/"
+      },
+      {
+        "label": "价格",
+        "href": "/pricing/"
+      },
+      {
+        "label": "联系",
+        "href": "/contact/"
+      }
+    ]
+  },
+  {
+    "title": "条款",
+    "links": [
+      {
+        "label": "隐私政策",
+        "href": "/privacy/"
+      },
+      {
+        "label": "使用条款",
+        "href": "/terms/"
+      }
+    ]
+  }
+],
+  "footerNote": "吃药提醒是独立运营的网页工具，不是医疗器械，与文中提到的药厂、应用或品牌没有隶属或合作关系。提醒可能因系统设置晚到或不到，重要的药请再设一个闹钟。"
+}

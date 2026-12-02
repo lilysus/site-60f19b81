@@ -1,0 +1,16 @@
+{
+  "name": "吃药提醒",
+  "short_name": "吃药提醒",
+  "description": "不用下载、不用注册。把常吃的药和每天的次数排进今天的时间表，到点收到提醒，点一下记下已吃或跳过，记录留在你手机上，还能打印给医生看。",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#14332e",
+  "theme_color": "#14332e",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}
