@@ -146,8 +146,19 @@ main{display:block}
 .empty p{font-size:13.5px;color:var(--muted);line-height:1.6}
 .tray-foot{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px}
 .tray-actions{display:flex;flex-wrap:wrap;gap:4px 18px}
-.tool-upgrade{font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.tool-upgrade a{color:var(--secondary)}
+/* The free tier's 6-medicine limit: the upgrade card sits beside the message. */
+.tool-upgrade{display:grid;gap:4px;margin:0;padding:10px 12px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:var(--radius-box);background:var(--bg-deep);min-width:0}
+.tool-upgrade-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
+.tool-upgrade-title{margin:0;font-family:var(--sans);font-size:15px;font-weight:600;color:var(--paper)}
+.tool-upgrade-price{display:flex;align-items:baseline;gap:4px;margin:0}
+.tool-upgrade-big{font-family:var(--serif);font-size:24px;font-weight:600;line-height:1.1;color:var(--paper);font-variant-numeric:tabular-nums}
+.tool-upgrade-unit{font-size:13px;color:var(--muted)}
+.tool-upgrade-strike{margin-left:4px;font-size:13px;color:var(--muted);text-decoration:line-through}
+.tool-upgrade-sub,.tool-upgrade-note{margin:0;font-size:13px;line-height:1.5;color:var(--muted)}
+.tool-upgrade .tool-upgrade-link{justify-self:start;display:inline-block;min-height:24px;padding-block:3px;color:var(--accent);font-family:var(--sans);font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+@media (min-width:701px){.tool-upgrade .tool-upgrade-link{margin-left:auto}}
+.tool-upgrade .tool-upgrade-link:hover,.tool-upgrade .tool-upgrade-link:focus-visible{color:var(--paper)}
+.tool-paths{margin:12px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
 
 /* sections */
 .section{padding-block:var(--space-7)}

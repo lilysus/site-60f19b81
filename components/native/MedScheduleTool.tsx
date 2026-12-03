@@ -110,6 +110,9 @@ export function MedScheduleTool({ strings, heading, hint }: { strings: UiStrings
   const [dose, setDose] = useState("");
   const [times, setTimes] = useState<string[]>(["", ""]);
   const [error, setError] = useState("");
+  // True while the free tier refuses a new medicine, so the upgrade card beside
+  // the message stays until the visitor changes what they are doing.
+  const [limitHit, setLimitHit] = useState(false);
   const [note, setNote] = useState("");
   const [alertDose, setAlertDose] = useState<{ name: string; dose: string; time: string } | null>(null);
   const [permission, setPermission] = useState<NotificationPermission | "unsupported">("default");
@@ -206,6 +209,7 @@ export function MedScheduleTool({ strings, heading, hint }: { strings: UiStrings
 
   const addTime = () => {
     setError("");
+    setLimitHit(false);
     if (times.length >= MAX_TIMES) {
       setError(strings["tool.errorTooMany"]);
       return;
@@ -225,7 +229,9 @@ export function MedScheduleTool({ strings, heading, hint }: { strings: UiStrings
     }
     if (store.meds.length >= MAX_MEDS) {
       setError(strings["tool.errorMeds"]);
+      setLimitHit(true);
       reportEvent("task_error", { reason: "med_limit" });
+      reportEvent("paywall_shown", { where: "med_limit" });
       return;
     }
     const picked = times.map((t) => t.trim()).filter(Boolean);
@@ -258,6 +264,7 @@ export function MedScheduleTool({ strings, heading, hint }: { strings: UiStrings
       };
     });
     setError("");
+    setLimitHit(false);
     // The name and dose stay so the next daily time is one field away; the times clear.
     setTimes(["", ""]);
     setNote(strings["tool.saved"]);
@@ -320,6 +327,7 @@ export function MedScheduleTool({ strings, heading, hint }: { strings: UiStrings
     setDose("500 mg，1 片");
     setTimes(["08:00", "20:00"]);
     setError("");
+    setLimitHit(false);
     setNameHint(false);
     setNote(strings["tool.exampleFilled"]);
   };
@@ -391,6 +399,22 @@ export function MedScheduleTool({ strings, heading, hint }: { strings: UiStrings
         }}
       >
         {error ? <p className="form-error" role="alert" data-tool-error>{error}</p> : null}
+
+        {limitHit ? (
+          <aside className="tool-upgrade" data-upgrade data-tool-upgrade aria-labelledby="tool-upgrade-title">
+            <div className="tool-upgrade-head">
+              <p className="tool-upgrade-title" id="tool-upgrade-title">{strings["tool.upgradeTitle"]}</p>
+              <p className="tool-upgrade-price">
+                <span className="tool-upgrade-big">$1.99</span>
+                <span className="tool-upgrade-unit">{strings["tool.upgradeUnit"]}</span>
+                <s className="tool-upgrade-strike">$3.99</s>
+              </p>
+              <a className="tool-upgrade-link" href="/pricing/" data-upgrade-link>{strings["tool.upgradeCta"]}</a>
+            </div>
+            <p className="tool-upgrade-sub">{strings["tool.upgradeThen"]}；{strings["tool.upgradeAnnual"]}</p>
+            <p className="tool-upgrade-note">{strings["tool.upgradeNote"]}</p>
+          </aside>
+        ) : null}
         {nameHint && !ready ? (
           <p className="field-hint" data-field-hint id="med-name-hint">{strings["tool.nameHint"]}</p>
         ) : null}
@@ -407,7 +431,7 @@ export function MedScheduleTool({ strings, heading, hint }: { strings: UiStrings
               placeholder={strings["tool.namePlaceholder"]}
               maxLength={60}
               autoComplete="off"
-              onChange={(event) => { setName(event.target.value); setError(""); }}
+              onChange={(event) => { setName(event.target.value); setError(""); setLimitHit(false); }}
             />
           </div>
           <div className="field">
@@ -540,6 +564,7 @@ export function MedScheduleTool({ strings, heading, hint }: { strings: UiStrings
             })}
           </ul>
         )}
+        <p className="tool-paths" data-reminder-paths>{strings["tool.reminderPaths"]}</p>
       </div>
       ) : null}
 
