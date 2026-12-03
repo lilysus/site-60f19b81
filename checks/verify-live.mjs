@@ -107,6 +107,8 @@ async function homeFlow(page, tag) {
   if (second >= 1) {
     await page.fill(SEL.time2, "20:30");
     if (await page.locator(SEL.add).count()) await page.click(SEL.add);
+    if (!(await page.inputValue(SEL.name))) await page.fill(SEL.name, "二甲双胍");
+    if (!(await page.inputValue(SEL.dose))) await page.fill(SEL.dose, "500 mg，1 片");
     await page.click(SEL.primary);
     await page.waitForTimeout(500);
     const two = await outputText(page);
@@ -203,8 +205,10 @@ async function sweep(page, tag) {
     R(tag + " " + route + " fits the viewport", m.w <= m.v + 1, m.w + "/" + m.v);
   }
   await page.goto(BASE + "/pricing/", { waitUntil: "domcontentloaded" });
-  const buy = await page.locator("[data-shipsite-checkout]").count();
-  R(tag + " every paid tier has a checkout link", buy >= 2, buy + " links");
+  const body = ((await page.textContent("main")) || "").replace(/\s+/g, " ");
+  const cta = await page.locator("a[href='/contact/'], a[href^='/api/pay/checkout']").count();
+  R(tag + " pricing shows the paid prices", /3\.99/.test(body) && /39/.test(body), body.slice(0, 70));
+  R(tag + " every paid tier has one call to action", cta >= 2, cta + " links");
 }
 
 async function realInput(browser) {

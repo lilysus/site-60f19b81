@@ -75,7 +75,7 @@ function HomeSection({
               <Inline text={section.body} />
             </p>
             <a className="btn btn-primary" href="#tool">
-              {ctaLabel}
+              {strings["tool.ctaClosing"]}
             </a>
           </div>
         </div>
@@ -168,35 +168,34 @@ export default function HomePage({ content, config }: Props) {
             <div className="hero-copy">
               <h1>{content.h1}</h1>
               <p className="lead">{strings["site.homeLede"]}</p>
-            </div>
-            <div className="hero-tool" id="tool">
-              <h2 className="tool-heading">{strings["site.toolHeading"]}</h2>
-              <MedScheduleTool strings={strings} heading={strings["tool.today"]} />
-            </div>
-            <figure className="hero-media">
+              <figure className="hero-media">
                 <img
                   src="/images/hero-pill-organizer.jpg"
-                  alt=""
+                  alt="一只分格药盒里按星期排好的药片，旁边是一杯水和一张写着时间的用药纸条"
                   width={940}
                   height={529}
                   loading="eager"
                 />
               </figure>
+            </div>
+            <div className="hero-tool" id="tool">
+              <MedScheduleTool strings={strings} heading={strings["tool.formTitle"]} />
+            </div>
           </div>
         </section>
 
         {content.heroText ? (
           <section className="section section-intro">
-            <div className="wrap">
+            <div className="wrap intro-grid">
               <p className="lead">
                 <Inline text={content.heroText} />
               </p>
-              <p className="hero-limit">
-                {strings["tool.upgradeLine"]}{" "}
+              <aside className="intro-side" aria-label={strings["site.planAsideTitle"]}>
+                <p>{strings["tool.upgradeLine"]}</p>
                 <a className="qlink" href={toPricing?.href ?? "/pricing/"}>
                   {toPricing?.label ?? strings["tool.upgradeLink"]}
                 </a>
-              </p>
+              </aside>
             </div>
           </section>
         ) : null}

@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { fill, type UiStrings } from "../../lib/ui-strings";
+import { reportPageView } from "../../lib/events";
 import type { SiteConfig } from "../../lib/site-config";
 
 type HeaderProps = {
@@ -32,57 +33,66 @@ export function SiteHeader({ config, strings, currentPath }: HeaderProps) {
   const current = pathname || currentPath;
   const nav = config.nav ?? [];
 
+  useEffect(() => {
+    reportPageView(current);
+  }, [current]);
+
   return (
-    <header className="site-head">
-      <div className="wrap head-inner">
-        <Brand config={config} />
-        <nav className="head-nav" aria-label={strings["nav.aria"]}>
-          {nav.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              aria-current={item.href === current ? "page" : undefined}
-            >
-              {item.label}
+    <>
+      <a className="skip" href="#main">
+        {strings["nav.skip"]}
+      </a>
+      <header className="site-head">
+        <div className="wrap head-inner">
+          <Brand config={config} />
+          <nav className="head-nav" aria-label={strings["nav.aria"]}>
+            {nav.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                aria-current={item.href === current ? "page" : undefined}
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+          <div className="head-actions">
+            <a className="btn btn-secondary btn-sm btn-head" href="/#tool">
+              {strings["nav.openTool"]}
             </a>
-          ))}
-        </nav>
-        <div className="head-actions">
-          <a className="btn btn-secondary btn-sm btn-head" href="/#tool">
-            {strings["nav.openTool"]}
-          </a>
-          <button
-            type="button"
-            className="menu-btn"
-            aria-expanded={open}
-            aria-controls="phone-menu"
-            onClick={() => setOpen((v) => !v)}
-          >
-            <span className="menu-glyph" aria-hidden="true">
-              {open ? "×" : "☰"}
-            </span>
-            <span className="menu-word">{open ? strings["nav.close"] : strings["nav.menu"]}</span>
-          </button>
+            <button
+              type="button"
+              className="menu-btn"
+              aria-expanded={open}
+              aria-controls="phone-menu"
+              onClick={() => setOpen((v) => !v)}
+            >
+              <span className="menu-glyph" aria-hidden="true">
+                {open ? "×" : "☰"}
+              </span>
+              <span className="menu-word">{open ? strings["nav.close"] : strings["nav.menu"]}</span>
+            </button>
+          </div>
         </div>
-      </div>
-      <div className="phone-panel" id="phone-menu" hidden={!open}>
-        <nav className="phone-nav wrap" aria-label={strings["nav.aria"]}>
-          {nav.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              aria-current={item.href === current ? "page" : undefined}
-              onClick={() => setOpen(false)}
-            >
-              {item.label}
+        <div className="phone-panel" id="phone-menu" hidden={!open}>
+          <nav className="phone-nav wrap" aria-label={strings["nav.aria"]}>
+            {nav.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                aria-current={item.href === current ? "page" : undefined}
+                onClick={() => setOpen(false)}
+              >
+                {item.label}
+              </a>
+            ))}
+            <a href="/#tool" onClick={() => setOpen(false)}>
+              {strings["nav.openTool"]}
             </a>
-          ))}
-          <a href="/#tool" onClick={() => setOpen(false)}>
-            {strings["nav.openTool"]}
-          </a>
-        </nav>
-      </div>
-    </header>
+          </nav>
+        </div>
+      </header>
+    </>
   );
 }
 

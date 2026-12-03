@@ -89,7 +89,7 @@ main{display:block}
 
 /* hero */
 .hero{padding-block:clamp(18px,2.6vw,34px) clamp(28px,4vw,52px)}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,540px);gap:clamp(24px,3.6vw,52px);align-items:start}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,680px);gap:clamp(24px,3vw,44px);align-items:start}
 .hero-copy{display:grid;gap:var(--space-4);align-content:start;min-width:0}
 .hero h1{font-size:var(--step-5);letter-spacing:-.005em}
 .hero-lede{font-size:18px;line-height:1.75;color:var(--paper);max-width:34em}
@@ -218,6 +218,7 @@ main{display:block}
 .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:600}
 .billing-note{font-size:13.5px;color:var(--muted)}
 .plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4);align-items:stretch}
+.plan[hidden]{display:none}
 .plan{background:var(--surface);border-radius:var(--radius-card);padding:clamp(20px,2.6vw,30px);display:flex;flex-direction:column;gap:var(--space-3);min-width:0}
 .plan-pro{background:var(--surface-2)}
 .plan-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -235,7 +236,7 @@ main{display:block}
 .plan-fine{font-size:13px;color:var(--muted);line-height:1.6}
 
 /* contact */
-.contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:clamp(24px,3.4vw,48px);align-items:start}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(24px,3vw,40px);align-items:start}
 .form-card{background:var(--surface);border-radius:var(--radius-card);padding:clamp(18px,2.6vw,28px);display:grid;gap:14px}
 .form-card .field input,.form-card .field textarea{width:100%;border-radius:var(--radius-control);border:1.5px solid #6d9a8b;background:var(--field);color:var(--paper);font-size:16px;font-family:var(--sans);padding:12px}
 .form-card textarea{min-height:160px;resize:vertical;line-height:1.6}
@@ -426,7 +427,7 @@ main{display:block}
 .seg-btn[aria-pressed="true"]{background:#f2b33d;color:#14332e;font-weight:600}
 .billing-line{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:24px}
 .billing-note{margin:0;color:#8fbfa8;font-size:15px;line-height:1.7}
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:24px}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px}
 .plan{background:#1e473f;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:14px}
 .plan-featured{background:#245247}
 .plan-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -528,20 +529,23 @@ main{display:block}
    comes before the picture so the first screen shows it ---- */
 .hero-grid{
   display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(0,600px);
-  grid-template-areas:"copy tool" "media tool";
+  grid-template-columns:minmax(0,1fr) minmax(0,680px);
   column-gap:clamp(20px,3.2vw,44px);
   row-gap:clamp(14px,2.2vw,26px);
   align-items:start;
 }
-.hero-grid .hero-copy{grid-area:copy;order:0;display:grid;gap:var(--space-3);align-content:start}
-.hero-grid .hero-tool{grid-area:tool;order:0;display:grid;gap:12px;min-width:0;align-content:start}
-.hero-grid .hero-media{grid-area:media;order:0;margin:0}
+.hero-grid .hero-copy{display:flex;flex-direction:column;gap:var(--space-3);min-width:0}
+.hero-grid .hero-tool{display:grid;gap:12px;min-width:0;align-content:start}
+.hero-grid .hero-media{margin:6px 0 0}
 .hero-grid .hero-media img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius-card)}
 .section-intro .hero-limit{margin-top:12px}
-/* the intro paragraph reads on its own measure, centred in the container,
-   so no desktop screen shows a reading column with an empty right half */
-.section-intro > .wrap{max-width:72ch;margin-inline:auto}
+/* the intro reads on one measure at the container edge, with the free/paid
+   note beside it, so the block shares the page edge and leaves no empty half */
+.intro-grid{display:grid;grid-template-columns:minmax(0,var(--measure)) minmax(0,1fr);gap:clamp(24px,3.4vw,56px);align-items:start}
+.intro-side{display:grid;gap:10px;align-content:start;justify-items:start;padding:clamp(18px,2.2vw,26px);background:#1a3f38;border-radius:var(--radius-card)}
+.intro-side p{margin:0;max-width:34ch;color:#dfe8dc;font-size:16px;line-height:1.7}
+.updated-line{display:flex;flex-wrap:wrap;gap:4px;margin:14px 0 0;color:#a9c9b8;font-size:15px;line-height:1.6}
+@media (max-width:980px){.intro-grid{grid-template-columns:minmax(0,1fr)}}
 .tool-example-row{margin:6px 0 0}
 .tool-example{min-height:44px;padding-block:2px}
 
@@ -566,7 +570,7 @@ main{display:block}
 .field select{padding-right:42px}
 
 /* ---- contact guidance: two columns, the same edge as the page ---- */
-.contact-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:clamp(20px,3vw,40px);align-items:start}
+.contact-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(24px,3vw,40px);align-items:start}
 .contact-lead{min-width:0}
 .contact-lead h2{margin-bottom:8px}
 .contact-cards{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:18px}
@@ -575,10 +579,40 @@ main{display:block}
 
 /* ---- a phone: copy, then the tool, then the picture ---- */
 @media (max-width:900px){
-  .hero-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "tool" "media";row-gap:var(--space-3)}
+  .hero-grid{grid-template-columns:minmax(0,1fr);row-gap:var(--space-3)}
   .contact-split,.contact-split--single{grid-template-columns:minmax(0,1fr)}
   .hero-grid .hero-copy{gap:10px}
   .hero-grid .hero-media img{aspect-ratio:16/9}
 }
+
+/* turn 14: example row, field hint, contact card edge */
+.tool-example-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 12px}
+.tool-example{font-size:15px}
+.tool-example-credit{font-size:13.5px;color:inherit}
+.field-hint{margin:2px 0 0;font-size:15px;color:inherit}
+.btn-primary[data-ready="false"]:hover{background:#9a7a28;border-color:#9a7a28;color:#f7f2e4}
+/* turn 15: one column line on the contact page; the tool owns the first screen */
+@media (min-width:901px){.contact-grid,.contact-split{grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(24px,3vw,40px)}}
+.section-head{margin:0 0 var(--space-3)}
+.section-title{font-size:clamp(24px,2.6vw,30px);margin:0}
+.form-shell{display:grid;gap:12px;min-width:0}
+.form-shell .section-title{margin:0}
+@media (max-width:700px){.hero-media{display:none}}
+@media (min-width:1180px){
+  .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,760px);gap:36px}
+  .hero-copy h1{font-size:clamp(28px,2.4vw,36px);line-height:1.22}
+  .hero-copy .lead{font-size:17px;line-height:1.65}
+}
+/* order on a phone: headline and lede, then the tool */
+@media (max-width:900px){
+  .hero-grid .hero-copy{order:1}
+  .hero-grid .hero-tool{order:2}
+}
+/* one h1 size for the level, on every page */
+.hero-copy h1,.hero h1,.page-head h1,.doc-head h1{font-size:var(--step-5)}
+@media (max-width:560px){.hero-copy h1,.hero h1,.page-head h1,.doc-head h1{font-size:clamp(26px,7.4vw,34px)}}
+
+.dose-name,.dose-amount{overflow-wrap:anywhere}
+
 `;
 export default recipeStyles;

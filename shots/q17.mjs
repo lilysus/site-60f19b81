@@ -1,0 +1,20 @@
+import http from "node:http"; import fs from "node:fs"; import path from "node:path";
+const { chromium } = await import("playwright");
+const root = "dist"; const port = 4471;
+const types = { ".html":"text/html", ".js":"text/javascript", ".css":"text/css", ".json":"application/json", ".jpg":"image/jpeg", ".png":"image/png", ".svg":"image/svg+xml", ".webp":"image/webp", ".woff2":"font/woff2", ".xml":"application/xml", ".txt":"text/plain", ".ico":"image/x-icon" };
+const srv = http.createServer((req,res)=>{ let p = decodeURIComponent(req.url.split("?")[0]); if (p.endsWith("/")) p += "index.html"; let f = path.join(root, p); if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) { const i = path.join(root, p, "index.html"); if (fs.existsSync(i)) f = i; else { res.writeHead(404); return res.end("nf"); } } res.writeHead(200, {"content-type": types[path.extname(f)] || "application/octet-stream"}); fs.createReadStream(f).pipe(res); });
+await new Promise(r => srv.listen(port, r));
+const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: 1440, height: 900 } });
+await pg.goto(`http://localhost:${port}/`, { waitUntil: "networkidle" });
+console.log(JSON.stringify(await pg.evaluate(() => {
+  const g = document.querySelector(".hero-grid"), c = document.querySelector(".hero-copy"), h = document.querySelector(".hero-copy h1"), t = document.querySelector(".tool-card"), m = document.querySelector(".hero-media");
+  const cs = getComputedStyle(c), gs = getComputedStyle(g), hs = getComputedStyle(h);
+  return { heroGridCols: gs.gridTemplateColumns, areas: gs.gridTemplateAreas, copy: c.getBoundingClientRect().toJSON(), copyCols: cs.gridTemplateColumns, copyDisplay: cs.display, h1: h.getBoundingClientRect().toJSON(), h1Max: hs.maxWidth, h1GridArea: hs.gridArea, tool: t.getBoundingClientRect().toJSON(), media: m.getBoundingClientRect().toJSON(), docH: document.documentElement.scrollHeight };
+}), null, 0));
+await pg.setViewportSize({ width: 390, height: 844 }); await pg.reload({ waitUntil: "networkidle" });
+console.log(JSON.stringify(await pg.evaluate(() => { const p = document.querySelector("[data-primary]"), t = document.querySelector(".tool-card"), m = document.querySelector(".hero-media"); return { primary: p ? p.getBoundingClientRect().bottom : null, toolW: t.getBoundingClientRect().width, media: m ? m.getBoundingClientRect().height : null, docH: document.documentElement.scrollHeight }; })));
+await pg.setViewportSize({ width: 1440, height: 900 }); await pg.reload({ waitUntil: "networkidle" });
+await pg.screenshot({ path: "shots/home-1440.jpg", type: "jpeg", quality: 70 });
+await pg.setViewportSize({ width: 390, height: 844 }); await pg.reload({ waitUntil: "networkidle" });
+await pg.screenshot({ path: "shots/home-390.jpg", type: "jpeg", quality: 70 });
+await b.close(); srv.close();

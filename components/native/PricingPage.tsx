@@ -109,7 +109,7 @@ export default function PricingPage({ content, config }: Props) {
           <div className="wrap">
             <div className="final">
               <h2 id="pricing-final-title">{strings["site.pricingFinalTitle"]}</h2>
-              <p>{strings["site.planFreeNote"]}</p>
+              <p>{strings["site.pricingFinalBody"]}</p>
               <a className="btn btn-primary" href="/#tool">
                 {freeCta.label}
               </a>

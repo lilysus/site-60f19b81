@@ -1,0 +1,18 @@
+import http from "node:http"; import fs from "node:fs"; import path from "node:path";
+import { chromium } from "playwright";
+const root = path.resolve("dist");
+const types = { ".html":"text/html", ".css":"text/css", ".js":"text/javascript", ".jpg":"image/jpeg", ".png":"image/png", ".webp":"image/webp", ".svg":"image/svg+xml", ".json":"application/json", ".txt":"text/plain", ".ico":"image/x-icon" };
+const srv = http.createServer((req,res)=>{ let p = decodeURIComponent(req.url.split("?")[0]); if (p.endsWith("/")) p += "index.html"; let f = path.join(root, p); if (!fs.existsSync(f) && fs.existsSync(f + ".html")) f += ".html"; if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end("nf"); } res.writeHead(200, {"content-type": types[path.extname(f)] || "application/octet-stream"}); fs.createReadStream(f).pipe(res); });
+await new Promise(r=>srv.listen(4461,r));
+const b = await chromium.launch(); const pg = await b.newPage({ viewport:{width:1440,height:900} });
+await pg.goto("http://localhost:4461/", { waitUntil:"networkidle" });
+const home = await pg.evaluate(()=>{ const tool=document.querySelector("[data-tool]"); const hd=document.querySelector("header"); const r=tool.getBoundingClientRect(); return { tool:{x:Math.round(r.x),y:Math.round(r.y),w:Math.round(r.width),h:Math.round(r.height)}, headH:Math.round(hd.getBoundingClientRect().height), title:document.querySelector("#tool-title")?.textContent, example:!!document.querySelector("[data-shipsite-example]"), exCredit:document.querySelector("[data-shipsite-example-credit]")?.textContent, primary:document.querySelector("[data-primary]")?.textContent?.trim(), skip:document.querySelector("a.skip")?.textContent }; });
+home.shareAll = +(home.tool.w*home.tool.h/(1440*900)).toFixed(3);
+home.shareBelow = +(home.tool.w*home.tool.h/(1440*(900-home.headH))).toFixed(3);
+console.log("HOME", JSON.stringify(home));
+await pg.goto("http://localhost:4461/contact/", { waitUntil:"networkidle" });
+const ct = await pg.evaluate(()=>{ const g=document.querySelector(".contact-split"), s=document.querySelector(".section-contact .contact-grid")||document.querySelector(".section-contact"); const box=e=>{const r=e.getBoundingClientRect(); return {x:Math.round(r.x),w:Math.round(r.width)}}; const form=document.querySelector(".section-contact .form-card"); const t=document.querySelector(".section-contact h2, .section-contact h3, .section-contact p"); return { split:box(g), grid:s?box(s):null, formTextX: form? Math.round(form.getBoundingClientRect().x):null, firstTextX: t? Math.round(t.getBoundingClientRect().x):null }; });
+console.log("CONTACT", JSON.stringify(ct));
+await pg.goto("http://localhost:4461/pricing/", { waitUntil:"networkidle" });
+console.log("PRICING_TITLE", await pg.title());
+await b.close(); srv.close();

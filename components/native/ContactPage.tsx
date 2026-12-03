@@ -4,7 +4,7 @@ import { siteStringsFor } from "../../lib/page-strings";
 import type { UiStrings } from "../../lib/ui-strings";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import ContactForm from "./ContactForm";
-import { Inline } from "./PageBits";
+import { Inline, UpdatedLine } from "./PageBits";
 
 type Props = { route: Route; content: PageContent; config: SiteConfig };
 type Section = PageContent["sections"][number];
@@ -45,6 +45,7 @@ export default function ContactPage({ content, config }: Props) {
           <div className="wrap">
             <h1>{content.h1}</h1>
             <p className="lead"><Inline text={content.heroText} /></p>
+            <UpdatedLine strings={strings} />
           </div>
         </section>
 

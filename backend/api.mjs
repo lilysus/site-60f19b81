@@ -269,11 +269,13 @@ async function events(request, env) {
     if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") safeProps[key] = value;
   }
   try {
-    await env.DB.prepare(
-      "INSERT INTO shipsite_events (id, name, props, visit, occurred_at) VALUES (?, ?, ?, ?, ?)",
-    )
-      .bind(`evs_${hex(8)}`, name, JSON.stringify(safeProps), visit, new Date().toISOString())
-      .run();
+    const eventRow = [`evs_${hex(8)}`, name, JSON.stringify(safeProps), visit, new Date().toISOString()];
+    try {
+      await env.DB.prepare("INSERT INTO shipsite_events (id, name, props, visit, occurred_at) VALUES (?, ?, ?, ?, ?)").bind(...eventRow).run();
+    } catch {
+      await env.DB.prepare("CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, props TEXT, visit TEXT, occurred_at TEXT NOT NULL)").run();
+      await env.DB.prepare("INSERT OR REPLACE INTO shipsite_events (id, name, props, occurred_at) VALUES (?, ?, ?, ?)").bind(eventRow[0], name, eventRow[2], eventRow[4]).run();
+    }
     const keep = new Date(Date.now() - 90 * 86400000).toISOString();
     await env.DB.prepare("DELETE FROM shipsite_events WHERE occurred_at < ?").bind(keep).run();
   } catch {

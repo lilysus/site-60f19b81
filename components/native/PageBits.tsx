@@ -99,6 +99,23 @@ export function TableBlock({ table, strings }: { table: unknown; strings: UiStri
   );
 }
 
+// The day the copy of the pages whose facts can go stale last changed: the two
+// legal pages and the contact page print it so a reader can judge how current
+// the retention, billing and reply promises are.
+export const PAGE_UPDATED_ISO = "2026-12-03";
+
+export function UpdatedLine({ strings }: { strings: UiStrings }) {
+  const [year, month, day] = PAGE_UPDATED_ISO.split("-");
+  return (
+    <p className="updated-line">
+      {strings["site.updated"]}
+      <time dateTime={PAGE_UPDATED_ISO}>
+        {year}年{Number(month)}月{Number(day)}日
+      </time>
+    </p>
+  );
+}
+
 export function FaqList({ faq }: { faq: Array<{ question: string; answer: string }> }) {
   if (!faq.length) return null;
   return (

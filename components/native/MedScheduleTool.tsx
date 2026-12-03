@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { reportEvent } from "../../lib/events";
 import { fill, type UiStrings } from "../../lib/ui-strings";
 
 type Status = "taken" | "skipped";
@@ -103,14 +104,33 @@ function buildIcs(meds: Med[]): string {
 export function MedScheduleTool({ strings, heading, hint }: { strings: UiStrings; heading: string; hint?: string }) {
   const [store, setStore] = useState<Store>({ meds: [], logs: [] });
   const [hydrated, setHydrated] = useState(false);
+  // The form starts empty: the visitor's own medicine, or the one example the
+  // "试一个例子" line below the form fills in. Nothing is computed before the press.
   const [name, setName] = useState("");
   const [dose, setDose] = useState("");
-  const [times, setTimes] = useState<string[]>(["08:00", ""]);
+  const [times, setTimes] = useState<string[]>(["", ""]);
   const [error, setError] = useState("");
   const [note, setNote] = useState("");
   const [alertDose, setAlertDose] = useState<{ name: string; dose: string; time: string } | null>(null);
   const [permission, setPermission] = useState<NotificationPermission | "unsupported">("default");
   const [report, setReport] = useState<{ day: string; rows: { name: string; taken: number; skipped: number; total: number }[]; taken: number; skipped: number; total: number } | null>(null);
+  const [nameHint, setNameHint] = useState(false);
+  const jobStart = useRef(0);
+  const jobDone = useRef(true);
+  const jobDoses = useRef(0);
+
+  const reportJob = (fmt: string) => {
+    if (jobDone.current) return;
+    jobDone.current = true;
+    reportEvent("tool_job", {
+      outcome: "success",
+      reason: "",
+      lane: "local",
+      ms: jobStart.current ? Date.now() - jobStart.current : 0,
+      dur_s: jobDoses.current,
+      fmt,
+    });
+  };
   const nameRef = useRef<HTMLInputElement | null>(null);
   const reminded = useRef<Set<string>>(new Set());
   const today = dayKey(new Date());
@@ -197,12 +217,15 @@ export function MedScheduleTool({ strings, heading, hint }: { strings: UiStrings
     setNote("");
     const cleanName = name.trim();
     if (!cleanName) {
+      setNameHint(true);
       setError(strings["tool.errorName"]);
+      reportEvent("task_error", { reason: "empty_name" });
       nameRef.current?.focus();
       return;
     }
     if (store.meds.length >= MAX_MEDS) {
       setError(strings["tool.errorMeds"]);
+      reportEvent("task_error", { reason: "med_limit" });
       return;
     }
     const picked = times.map((t) => t.trim()).filter(Boolean);
@@ -215,18 +238,37 @@ export function MedScheduleTool({ strings, heading, hint }: { strings: UiStrings
       return;
     }
     const unique = Array.from(new Set(picked)).sort((a, b) => minutesOf(a) - minutesOf(b));
-    setStore((current) => ({
-      ...current,
-      meds: [...current.meds, { id: uid("med"), name: cleanName, dose: dose.trim(), times: unique }],
-    }));
+    const cleanDose = dose.trim();
+    setStore((current) => {
+      // The same medicine added again (a second daily time, say) joins the row the
+      // visitor already has instead of standing twice in today's list.
+      const same = current.meds.find((item) => item.name === cleanName && item.dose === cleanDose);
+      if (same) {
+        const merged = Array.from(new Set([...same.times, ...unique])).sort(
+          (a, b) => minutesOf(a) - minutesOf(b),
+        );
+        return {
+          ...current,
+          meds: current.meds.map((item) => (item.id === same.id ? { ...item, times: merged } : item)),
+        };
+      }
+      return {
+        ...current,
+        meds: [...current.meds, { id: uid("med"), name: cleanName, dose: cleanDose, times: unique }],
+      };
+    });
     setError("");
-    setName("");
-    setDose("");
-    setTimes(["08:00", ""]);
+    // The name and dose stay so the next daily time is one field away; the times clear.
+    setTimes(["", ""]);
     setNote(strings["tool.saved"]);
+    setNameHint(false);
+    jobStart.current = Date.now();
+    jobDoses.current = unique.length;
+    jobDone.current = false;
   };
 
   const mark = (med: Med, time: string, status: Status) => {
+    reportJob("none");
     setAlertDose(null);
     setStore((current) => ({
       ...current,
@@ -273,7 +315,17 @@ export function MedScheduleTool({ strings, heading, hint }: { strings: UiStrings
     }
   };
 
+  const fillExample = () => {
+    setName("二甲双胍");
+    setDose("500 mg，1 片");
+    setTimes(["08:00", "20:00"]);
+    setError("");
+    setNameHint(false);
+    setNote(strings["tool.exampleFilled"]);
+  };
+
   const exportIcs = () => {
+    reportJob("ics");
     if (!store.meds.length) {
       setNote(strings["tool.icsEmpty"]);
       return;
@@ -321,9 +373,15 @@ export function MedScheduleTool({ strings, heading, hint }: { strings: UiStrings
     <>
     <section className="tool-card" id="med-schedule-tool" data-tool="med-schedule" data-capability="med-schedule" data-operation="tool-spec" data-state={store.meds.length ? "success" : error ? "error" : "idle"} aria-labelledby="tool-title">
       <div className="tool-head">
-        <h2 className="tool-title" id="tool-title">{heading}</h2>
+        <h2 className="tool-title" id="tool-title">{strings["tool.formTitle"]}</h2>
         <span className="plan-badge" data-shipsite-plan="free">{strings["tool.planBadgeFree"]}</span>
       </div>
+      <p className="tool-example-row">
+        <button type="button" className="qlink tool-example" data-shipsite-example onClick={fillExample}>
+          {strings["tool.exampleBtn"]}
+        </button>
+        <span className="tool-example-credit" data-shipsite-example-credit>{strings["tool.exampleCredit"]}</span>
+      </p>
 
       <form
         className="med-form"
@@ -333,6 +391,9 @@ export function MedScheduleTool({ strings, heading, hint }: { strings: UiStrings
         }}
       >
         {error ? <p className="form-error" role="alert" data-tool-error>{error}</p> : null}
+        {nameHint && !ready ? (
+          <p className="field-hint" data-field-hint id="med-name-hint">{strings["tool.nameHint"]}</p>
+        ) : null}
         <div className="row-2">
           <div className="field">
             <label htmlFor="med-name">{strings["tool.name"]}</label>
@@ -344,6 +405,7 @@ export function MedScheduleTool({ strings, heading, hint }: { strings: UiStrings
               type="text"
               value={name}
               placeholder={strings["tool.namePlaceholder"]}
+              maxLength={60}
               autoComplete="off"
               onChange={(event) => { setName(event.target.value); setError(""); }}
             />

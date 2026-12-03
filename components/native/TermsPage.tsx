@@ -2,7 +2,7 @@ import type { PageContent } from "../../lib/content";
 import type { Route, SiteConfig } from "../../lib/site-config";
 import { siteStringsFor } from "../../lib/page-strings";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
-import { Inline, TableBlock } from "./PageBits";
+import { Inline, TableBlock, UpdatedLine } from "./PageBits";
 
 type Props = { route: Route; content: PageContent; config: SiteConfig };
 type Section = PageContent["sections"][number];
@@ -25,6 +25,7 @@ export default function TermsPage({ content, config }: Props) {
           <div className="wrap">
             <h1>{content.h1}</h1>
             <p className="lead"><Inline text={content.heroText} /></p>
+            <UpdatedLine strings={strings} />
           </div>
         </section>
 
