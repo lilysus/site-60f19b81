@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-02T17:41:16.771Z",
+  "assets": {
+    "/images/contact-desk-writing.jpg": {
+      "path": "/images/contact-desk-writing.jpg",
+      "width": 1880,
+      "height": 1255,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A close-up of hands typing on a laptop keyboard, with a blurred window background, bracelets on the wrist, and a black-and-white tone.",
+      "subjectTags": [
+        "hands",
+        "laptop",
+        "typing",
+        "desk",
+        "monochrome",
+        "blurred-background"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 80,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T17:41:16.771Z",
+      "sourceEtag": "8043b9f1665c19776e0696f9a9013409"
+    },
+    "/images/hero-pill-organizer.jpg": {
+      "path": "/images/hero-pill-organizer.jpg",
+      "width": 1694,
+      "height": 1300,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A seven-day pill organizer, pill bottles, and scattered pills on a wooden table lit by bright sunlight.",
+      "subjectTags": [
+        "pill organizer",
+        "medication",
+        "pill bottles",
+        "wooden table",
+        "sunlight"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 90,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T17:41:16.771Z",
+      "sourceEtag": "15875914a853b30e078c6a47016de613"
+    },
+    "/images/pricing-family-devices.jpg": {
+      "path": "/images/pricing-family-devices.jpg",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Two people sit on a black sofa, each looking at a smartphone; a man in a beanie and vest and a woman in a striped sweater.",
+      "subjectTags": [
+        "people",
+        "smartphones",
+        "sofa",
+        "indoor",
+        "casual"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T17:41:16.771Z",
+      "sourceEtag": "83ae037857904e33a406b478cd9dcd9d"
+    },
+    "/images/section-calendar-phone.jpg": {
+      "path": "/images/section-calendar-phone.jpg",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "A person's arm reaching to touch a smartphone showing an alarm on a dark nightstand next to a pillow.",
+      "subjectTags": [
+        "smartphone",
+        "bed",
+        "alarm",
+        "nightstand",
+        "person"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T17:41:16.771Z",
+      "sourceEtag": "abf066231917680e695ff8ff75a3f6f9"
+    },
+    "/images/section-caregiver-hands.jpg": {
+      "path": "/images/section-caregiver-hands.jpg",
+      "width": 1880,
+      "height": 1254,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Two hands holding a white pill bottle and a small handful of assorted pills against a solid blue background.",
+      "subjectTags": [
+        "hands",
+        "pills",
+        "pill bottle",
+        "blue background"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "section-media",
+        "decorative-texture"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T17:41:16.771Z",
+      "sourceEtag": "b9b2bc85ce99e6328635fede10d7cecc"
+    },
+    "/images/section-paper-log.jpg": {
+      "path": "/images/section-paper-log.jpg",
+      "width": 1880,
+      "height": 1255,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "An overhead view of a desk with an open planner, laptop, glasses, pen, blue pills, and wooden tiles spelling 'HEALTH INSURANCE'.",
+      "subjectTags": [
+        "planner",
+        "laptop",
+        "health insurance",
+        "medication",
+        "desk"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T17:41:16.771Z",
+      "sourceEtag": "cc81cf6fdbe15d873b0d26554a577af6"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-02T17:41:16.771Z"
+  }
+}

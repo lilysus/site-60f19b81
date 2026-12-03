@@ -1,0 +1,251 @@
+{
+  "title": "吃药提醒 免费吗？免费版够用，完整版即将开放",
+  "description": "免费版能排 6 种药、页面开着时到点提醒、打卡、导入日历。完整版仍在开发：关页也响的云端提醒、多设备同步、家人协作、PDF 报表，开放时在价格页通知。",
+  "h1": "价格：免费版够用，完整版关页也响",
+  "heroText": "两个方案，一个决定：先免费用，需要提醒在关掉网页后也响、记录跟着手机走、家人也看得到时，再开完整版。付完款直接回到工具，药表还在。",
+  "ctas": [
+    {
+      "label": "先用免费版排药",
+      "href": "/#tool",
+      "primary": true,
+      "action": "link"
+    },
+    {
+      "label": "完整版开放时通知我",
+      "href": "/contact/",
+      "primary": false,
+      "action": "link"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "两个方案",
+      "body": "免费版在你的浏览器里直接跑，完整版加上关掉页面也能送的提醒。都能按月或按年付。",
+      "items": [
+        {
+          "title": "免费版",
+          "body": "$0。适合人在家、手机不离手、一天几种药的人：6 种药、单台设备、最近 3 个月记录。"
+        },
+        {
+          "title": "完整版（月付）",
+          "body": "首月 $1.99，之后 $3.99/月。适合刚换手机、明天要复诊，或要盯着父母吃药的人。"
+        },
+        {
+          "title": "完整版（年付）",
+          "body": "$39.90/年，折合每月 $3.33，比月付省 17%。功能与月付相同，适合已经确定长期用的人。"
+        },
+        {
+          "title": "怎么选",
+          "body": "先在浏览器里用免费版排好药，记住网站地址；换成新手机、或要请家人一起盯着的那天，再开完整版。价格之外的限制见[使用条款](/terms/)。"
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "两个方案差在哪",
+      "body": "能决定你选哪个的差别，都在下面这张表里。",
+      "table": {
+        "caption": "免费版与完整版对比",
+        "columns": [
+          "项目",
+          "免费版",
+          "完整版"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "价格",
+              "$0",
+              "首月 $1.99，之后 $3.99/月；年付 $39.90/年"
+            ],
+            "status": "working",
+            "recordKey": "cmp-price",
+            "evidenceRefs": [
+              "ev_044"
+            ],
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://apps.apple.com/tw/app/id573916946"
+          },
+          {
+            "cells": [
+              "药品数量上限",
+              "6 种",
+              "40 种"
+            ],
+            "status": "working",
+            "recordKey": "cmp-medications",
+            "evidenceRefs": [
+              "ev_044"
+            ],
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://apps.apple.com/tw/app/id573916946"
+          },
+          {
+            "cells": [
+              "关掉页面后还能不能响",
+              "不能，只剩导出的日历在响",
+              "能，由服务端把提醒推到手机；iOS 上需先把它加到主屏幕，每月最多 600 条"
+            ],
+            "status": "working",
+            "recordKey": "cmp-close-push",
+            "evidenceRefs": [
+              "ev_023"
+            ],
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/"
+          },
+          {
+            "cells": [
+              "同步设备",
+              "1 台",
+              "8 台"
+            ],
+            "status": "working",
+            "recordKey": "cmp-devices",
+            "evidenceRefs": [
+              "ev_044"
+            ],
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://apps.apple.com/tw/app/id573916946"
+          },
+          {
+            "cells": [
+              "家人协作与代设",
+              "不支持",
+              "4 位家人，漏服时通知所有人"
+            ],
+            "status": "working",
+            "recordKey": "cmp-caregivers",
+            "evidenceRefs": [
+              "ev_044"
+            ],
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://apps.apple.com/tw/app/id573916946"
+          },
+          {
+            "cells": [
+              "照护档案",
+              "1 份",
+              "3 份"
+            ],
+            "status": "working",
+            "recordKey": "cmp-profiles",
+            "evidenceRefs": [
+              "ev_044"
+            ],
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://apps.apple.com/tw/app/id573916946"
+          },
+          {
+            "cells": [
+              "记录保留",
+              "最近 3 个月",
+              "36 个月"
+            ],
+            "status": "working",
+            "recordKey": "cmp-history",
+            "evidenceRefs": [
+              "ev_044"
+            ],
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://apps.apple.com/tw/app/id573916946"
+          },
+          {
+            "cells": [
+              "PDF 用药报表",
+              "没有",
+              "每月 30 份"
+            ],
+            "status": "working",
+            "recordKey": "cmp-pdf",
+            "evidenceRefs": [
+              "ev_044"
+            ],
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://apps.apple.com/tw/app/id573916946"
+          },
+          {
+            "cells": [
+              "免费结果会不会被拦",
+              "不会，免费结果完整、无水印、不排队",
+              "不适用"
+            ],
+            "status": "working",
+            "recordKey": "cmp-free-result",
+            "evidenceRefs": [
+              "ev_044"
+            ],
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://apps.apple.com/tw/app/id573916946"
+          }
+        ],
+        "lastCheckedAt": "2026-12-02"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "付款与取消",
+      "body": "结算用信用卡、Apple Pay 或 Google Pay，订阅随时可以取消。下面几条只讲钱和时间，方案差别在上一张表里。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "完整版什么时候扣款？",
+      "answer": "首次订阅在付款当天扣首月 $1.99，第二个月起继续按月续扣。年付则在付款当天一次扣 $39.90，一年后续费。结账页面显示的金额就是当天实际扣款。"
+    },
+    {
+      "question": "可以随时取消吗？",
+      "answer": "可以。在账号里点取消，之后不再扣款，当前这一期用到期满为止。取消不需要理由，也不会把已保存的药表或记录删掉。"
+    },
+    {
+      "question": "取消了会怎样？",
+      "answer": "订阅停在上一个付款周期结束，之后按免费版继续用：浏览器本机那份药表与记录仍在，只是云端推送、多设备同步、家人协作和 PDF 报表停用。"
+    },
+    {
+      "question": "降级后云端数据会被删吗？",
+      "answer": "今天没有云端副本：免费版的时间表和打卡记录只存在这台设备的浏览器里，完整版的云端同步还没开放。等它开放时，这份政策会先写清云端保留多久、怎么删，再上线。"
+    },
+    {
+      "question": "首月 $1.99 的优惠能重复用吗？",
+      "answer": "只对第一次订阅有效。取消后再次订阅，按平时的月付价结算。"
+    },
+    {
+      "question": "免费版的东西以后会变成收费吗？",
+      "answer": "免费版能在浏览器里完成的，就是你现在看到的这些：排 6 种药、页面开着时提醒、打卡、导入日历。完整版卖的是浏览器本身做不到的部分。"
+    },
+    {
+      "question": "扣款有问题找谁？",
+      "answer": "扣款、发票、账号或功能问题，都可以写成一句话发给我们，[联系页](/contact/)上有表单。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "@id": "https://site.example/pricing/#product",
+        "name": "吃药提醒 完整版",
+        "description": "关掉页面也会响的吃药提醒，含多设备同步、家人协作与 PDF 用药报表。",
+        "brand": {
+          "@type": "Brand",
+          "name": "吃药提醒"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "完整版月付",
+            "price": "3.99",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "完整版年付",
+            "price": "39.90",
+            "priceCurrency": "USD"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "available": [
+    "/images/contact-desk-writing.jpg",
+    "/images/hero-pill-organizer.jpg",
+    "/images/pricing-family-devices.jpg",
+    "/images/section-calendar-phone.jpg",
+    "/images/section-caregiver-hands.jpg",
+    "/images/section-paper-log.jpg",
+    "/images/vision-manifest.json",
+    "/images/entities/remind-inpage.svg",
+    "/images/entities/remind-ics.svg",
+    "/images/entities/remind-homescreen.svg",
+    "/images/entities/cmp-price.svg",
+    "/images/entities/cmp-medications.svg",
+    "/images/entities/cmp-close-push.svg",
+    "/images/entities/cmp-devices.svg",
+    "/images/entities/cmp-caregivers.svg",
+    "/images/entities/cmp-profiles.svg",
+    "/images/entities/cmp-history.svg",
+    "/images/entities/cmp-pdf.svg",
+    "/images/entities/cmp-free-result.svg"
+  ],
+  "missing": []
+}
