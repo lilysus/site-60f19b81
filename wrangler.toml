@@ -42,6 +42,11 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://prj-6103e645-470-site-60f19b81.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "site-60f19b81-preview"
+database_id = "a6fc04c6-86cf-4219-a971-10888a043206"
+
 [env.production]
 name = "shipsite-site-prj-6103e645-470-site-60f19b81"
 workers_dev = true
@@ -59,5 +64,10 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-6103e645-470-site-60f19b81.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://shipsite-site-prj-6103e645-470-site-60f19b81.lil367029.workers.dev"
 SHIPSITE_ENVIRONMENT = "production"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "site-60f19b81-production"
+database_id = "2d2d80dd-5f7d-463a-89b8-eb4e103c2e54"

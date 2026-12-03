@@ -110,10 +110,26 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+import { handleApi } from "./backend/api.mjs";
+
 export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    // The site's own API (sign-in, schedule, dose log, report, family, contact,
+    // checkout). It answers before the asset layer, which knows none of these
+    // paths and would 404 them.
+    const apiUrl = new URL(request.url);
+    if (apiUrl.pathname === "/api" || apiUrl.pathname.startsWith("/api/")) {
+      const apiResponse = await handleApi(request, env, apiUrl);
+      const apiHeaders = new Headers(apiResponse.headers);
+      apiHeaders.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
+      apiHeaders.set("X-Content-Type-Options", "nosniff");
+      apiHeaders.set("Referrer-Policy", "strict-origin-when-cross-origin");
+      apiHeaders.set("Cache-Control", "no-store");
+      if (env.SHIPSITE_ENVIRONMENT !== "production") apiHeaders.set("X-Robots-Tag", "noindex, nofollow");
+      return new Response(apiResponse.body, { status: apiResponse.status, statusText: apiResponse.statusText, headers: apiHeaders });
+    }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
