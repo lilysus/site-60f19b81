@@ -22,4 +22,4 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
-_(none yet)_
+- 2026-12-03 · 首页工具的升级卡由 limitHit 这个状态控制，不要用 error === strings["tool.errorMeds"] 判断；任何会清掉 error 的地方（加药成功、填示例、改药名）都必须同时 setLimitHit(false)。 — why: 第 7 种药被拒后，清错误的地方很多；只靠提示文字比对，卡会跟着别处的 setError("") 一起消失或在不该出现时出现。QAA 复检 mon-accept-3 只数 [data-upgrade]，状态没跟上就又成 0。 (from run_140452f8-75f)
