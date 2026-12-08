@@ -16,7 +16,8 @@ const FREE_LIMITS = {
   devices: 1,
   caregivers: 0,
   care_profiles: 1,
-  history_months: 3,
+  history_days: 7,
+  history_months: 0,
   cloud_push_per_month: 0,
   pdf_reports_per_month: 0,
 };

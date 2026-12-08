@@ -90,6 +90,29 @@ export default function PricingPage({ content, config }: Props) {
             );
           }
 
+          if (section.id === "free-guide") {
+            return (
+              <section className="section" id={section.id} aria-labelledby={`${section.id}-title`} key={section.id}>
+                <div className="wrap">
+                  <div className="section-head">
+                    <h2 id={`${section.id}-title`}>{section.title}</h2>
+                    <p className="body">
+                      <Inline text={section.body} />
+                    </p>
+                  </div>
+                  <ol className="steps">
+                    {items.map((item, index) => (
+                      <li key={index}>
+                        {item.title ? <strong>{item.title}</strong> : null}
+                        <Inline text={item.body} />
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              </section>
+            );
+          }
+
           return (
             <section className="section" id={section.id} aria-labelledby={`${section.id}-title`} key={section.id}>
               <div className="wrap">
@@ -99,7 +122,7 @@ export default function PricingPage({ content, config }: Props) {
                     <Inline text={section.body} />
                   </p>
                 </div>
-                <FaqList faq={faq} />
+                {section.id === "faq" ? <FaqList faq={faq} /> : null}
               </div>
             </section>
           );

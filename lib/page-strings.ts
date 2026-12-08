@@ -10,7 +10,7 @@ const EXTRA_ZH: UiStrings = {
   "site.faqTitle": "常见问题",
   "site.tableChecked": "最后核对：",
   "site.tableSource": "对照来源",
-  "site.pricingTrust": "价格以美元计，结账在支付商的托管页面完成；订阅随时可以取消。",
+  "site.pricingTrust": "免费版不用注册、不用付款；完整版开放后才收款，价格以美元计。",
   "site.pricingTrustLink": "退款与取消写在条款里",
   "site.planRecommended": "推荐",
   "site.planMonthlyNote": "两种计费周期给的功能完全一样，只差价格和结账方式。",
