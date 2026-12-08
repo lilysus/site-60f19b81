@@ -41,6 +41,20 @@ function uid(prefix: string): string {
   return `${prefix}_${Math.random().toString(36).slice(2, 10)}`;
 }
 
+// True once per browser session: sessionStorage flags the event so a reload or
+// a later dose in the same visit does not report it again. Blocked storage only
+// means the event may fire once per page load instead; telemetry never blocks.
+function sessionOnce(key: string): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    if (window.sessionStorage.getItem(key) === "1") return false;
+    window.sessionStorage.setItem(key, "1");
+    return true;
+  } catch {
+    return true;
+  }
+}
+
 function isValidTime(value: string): boolean {
   return /^([01]\d|2[0-3]):[0-5]\d$/.test(value);
 }
@@ -133,6 +147,10 @@ export function MedScheduleTool({ strings, heading, hint }: { strings: UiStrings
       dur_s: jobDoses.current,
       fmt,
     });
+    // A completed result (first check-off or ICS/report export) once per session.
+    if (sessionOnce("shipsite:tool_result")) {
+      reportEvent("tool_result", { tool: "med-schedule", lane: "local", fmt });
+    }
   };
   const nameRef = useRef<HTMLInputElement | null>(null);
   const reminded = useRef<Set<string>>(new Set());
@@ -245,6 +263,10 @@ export function MedScheduleTool({ strings, heading, hint }: { strings: UiStrings
     }
     const unique = Array.from(new Set(picked)).sort((a, b) => minutesOf(a) - minutesOf(b));
     const cleanDose = dose.trim();
+    // First real use of the tool, once per session: a medicine passed validation.
+    if (sessionOnce("shipsite:tool_use")) {
+      reportEvent("tool_use", { tool: "med-schedule", lane: "local" });
+    }
     setStore((current) => {
       // The same medicine added again (a second daily time, say) joins the row the
       // visitor already has instead of standing twice in today's list.
