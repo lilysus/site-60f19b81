@@ -22,4 +22,6 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
-_(none yet)_
+- 2026-12-05 · 免费/付费档的记录保留承诺有三处必须一起改：content/pricing.json（免费卡正文 + 对比表"记录保留"格）、lib/plans.ts 的权益行、backend/pay.mjs 的 FREE_LIMITS——/api/pay/plan 的 history_days/history_months 必须和页面文案一致。免费档现在承诺最近 7 天（history_days: 7），完整版 36 个月不动。 — why: 本轮修复 D06（价格页承诺 3 个月、工具只有 7 天历史）：页面文案改了但 backend/pay.mjs 的 facts 还写 history_months: 3，差点漏掉第三处；QA 的 facts 检查按确定性读取比对页面与 /api/pay/plan。 (from run_08ac4227-de9)
+- 2026-12-05 · The doc pages (/privacy/, /terms/) get their heading sizes from TWO .doc-body rules in components/native/recipe-styles.ts: the token rule near line 277 and a later hard-coded block near line 494 — the later one wins. Any — why: A28: /privacy/ section heads stayed 22px because the 22px came from the late block while the token rule already said var(--step-4); measuring computed styles on the built page was the only way to see which rule actually applied. (from run_8f60190e-f99)
+- 2026-12-03 · 首页工具的升级卡由 limitHit 这个状态控制，不要用 error === strings["tool.errorMeds"] 判断；任何会清掉 error 的地方（加药成功、填示例、改药名）都必须同时 setLimitHit(false)。 — why: 第 7 种药被拒后，清错误的地方很多；只靠提示文字比对，卡会跟着别处的 setError("") 一起消失或在不该出现时出现。QAA 复检 mon-accept-3 只数 [data-upgrade]，状态没跟上就又成 0。 (from run_140452f8-75f)

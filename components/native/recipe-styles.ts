@@ -491,7 +491,7 @@ main{display:block}
 .doc-index a:hover{background:#1e473f;color:#f1ede2}
 .doc-body{max-width:44em}
 .doc-body section{margin:0 0 clamp(28px,4vw,40px)}
-.doc-body h2{font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-size:22px;font-weight:600;line-height:1.4;margin:0 0 10px;color:#f1ede2;text-wrap:balance}
+.doc-body h2{font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-size:var(--step-4);font-weight:600;line-height:1.4;margin:0 0 10px;color:#f1ede2;text-wrap:balance}
 .doc-body p{margin:0 0 12px;color:#dfe8dc;font-size:17px;line-height:1.85;text-wrap:pretty}
 .doc-body h3{font-size:17px;font-weight:600;margin:18px 0 6px;color:#f1ede2}
 .doc-body ul,.doc-body ol{margin:0 0 12px;padding-left:1.35em;display:grid;gap:8px;color:#dfe8dc;font-size:17px;line-height:1.8}
@@ -531,6 +531,7 @@ main{display:block}
 .final-band{background:#1a3f38;padding-block:clamp(32px,5vw,60px);margin-top:clamp(36px,5vw,64px)}
 .final-band h2,.final-band p{max-width:min(100%,var(--measure))}
 .final{padding-block:clamp(28px,4vw,40px);padding-inline:0;background:transparent;margin:0;border:0}
+.final .final-cta{margin-top:14px}
 @media (max-width:900px){
   .hero-grid{grid-template-columns:minmax(0,1fr)}
   .row-2,.time-row{grid-template-columns:minmax(0,1fr)}
