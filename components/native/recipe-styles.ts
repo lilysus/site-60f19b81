@@ -417,6 +417,7 @@ main{display:block}
 .final h2{font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-size:clamp(23px,2.6vw,30px);line-height:1.35;font-weight:600;color:#f1ede2;margin:0;text-wrap:balance}
 .final p{max-width:42em;margin:12px 0 0;color:#dfe8dc;font-size:17px;line-height:1.8}
 .final .btn{margin-top:22px}
+.related-line{margin:18px 0 0;color:#dfe8dc;font-size:15px;line-height:1.7}
 .faq{display:grid;margin-top:20px;max-width:56em}
 .faq-item{border-bottom:1px solid rgba(241,237,226,.16);padding:6px 0}
 .faq-item summary{cursor:pointer;font-size:17px;font-weight:600;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:14px;list-style:none;color:#f1ede2}

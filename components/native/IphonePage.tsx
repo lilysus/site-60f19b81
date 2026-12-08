@@ -123,6 +123,9 @@ export default function IphonePage({ route, content, config }: Props) {
                       </a>
                     ))}
                   </div>
+                  <p className="related-line">
+                    替家里老人设提醒的，看<a className="inline-link" href="/elderly/">老人提醒设置指南</a>。
+                  </p>
                 </div>
               </div>
             </section>

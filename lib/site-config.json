@@ -167,6 +167,17 @@
       "navLabel": "iPhone 设置",
       "lastModified": "2026-12-05",
       "canonical": "/iphone/"
+    },
+    {
+      "path": "/elderly/",
+      "contentKey": "elderly",
+      "role": "guide",
+      "title": "老人吃药提醒怎么设：字大步少，家人也能帮上",
+      "description": "给父母设吃药提醒的完整指南：字要大、步骤要少、铃声要响，用本站工具或手机自带闹钟日历都行，iPhone 与安卓的做法和差别一次讲清，设好陪长辈试一遍。",
+      "index": true,
+      "navLabel": "老人提醒设置",
+      "lastModified": "2026-12-08",
+      "canonical": "/elderly/"
     }
   ],
   "nav": [
@@ -177,6 +188,10 @@
     {
       "label": "iPhone 设置",
       "href": "/iphone/"
+    },
+    {
+      "label": "老人提醒设置",
+      "href": "/elderly/"
     },
     {
       "label": "价格",
@@ -1465,6 +1480,10 @@
         {
           "label": "iPhone 设置",
           "href": "/iphone/"
+        },
+        {
+          "label": "老人提醒设置",
+          "href": "/elderly/"
         },
         {
           "label": "价格",
