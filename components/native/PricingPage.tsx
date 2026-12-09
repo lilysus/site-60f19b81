@@ -133,9 +133,6 @@ export default function PricingPage({ content, config }: Props) {
             <div className="final">
               <h2 id="pricing-final-title">{strings["site.pricingFinalTitle"]}</h2>
               <p>{strings["site.pricingFinalBody"]}</p>
-              <a className="btn btn-primary" href="/#tool">
-                {freeCta.label}
-              </a>
               <p className="plan-manage">
                 用 iPhone？<a className="inline-link" href="/iphone/">iPhone 吃药提醒怎么设置：健康 App、闹钟与本站工具</a> 里有逐步的设置步骤和三种方法的对比。
               </p>
