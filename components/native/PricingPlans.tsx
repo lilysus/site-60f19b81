@@ -101,7 +101,7 @@ export default function PricingPlans({ strings, freeCta, labels }: Props) {
               <li key={feature}>{feature}</li>
             ))}
           </ul>
-          <a className="btn btn-secondary btn-block" href={freeCta.href}>
+          <a className="btn btn-primary btn-block" href={freeCta.href}>
             {freeCta.label}
           </a>
         </article>
