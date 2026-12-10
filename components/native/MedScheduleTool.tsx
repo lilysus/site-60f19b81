@@ -135,6 +135,14 @@ export function MedScheduleTool({ strings, heading, hint }: { strings: UiStrings
   const jobStart = useRef(0);
   const jobDone = useRef(true);
   const jobDoses = useRef(0);
+  // How the visitor's first medicine got into the form: the example button or
+  // their own typing. Reported with task_start.
+  const exampleUsed = useRef(false);
+
+  function deviceClass(): string {
+    if (typeof window === "undefined") return "unknown";
+    return window.matchMedia("(max-width: 768px)").matches ? "mobile" : "desktop";
+  }
 
   const reportJob = (fmt: string) => {
     if (jobDone.current) return;
@@ -267,6 +275,13 @@ export function MedScheduleTool({ strings, heading, hint }: { strings: UiStrings
     if (sessionOnce("shipsite:tool_use")) {
       reportEvent("tool_use", { tool: "med-schedule", lane: "local" });
     }
+    // Every schedule that passes validation is one started task.
+    const exists = store.meds.some((item) => item.name === cleanName && item.dose === cleanDose);
+    reportEvent("task_start", {
+      entry_mode: exampleUsed.current ? "example" : "custom",
+      med_count: store.meds.length + (exists ? 0 : 1),
+      device_class: deviceClass(),
+    });
     setStore((current) => {
       // The same medicine added again (a second daily time, say) joins the row the
       // visitor already has instead of standing twice in today's list.
@@ -345,6 +360,7 @@ export function MedScheduleTool({ strings, heading, hint }: { strings: UiStrings
   };
 
   const fillExample = () => {
+    exampleUsed.current = true;
     setName("二甲双胍");
     setDose("500 mg，1 片");
     setTimes(["08:00", "20:00"]);
@@ -360,6 +376,8 @@ export function MedScheduleTool({ strings, heading, hint }: { strings: UiStrings
       setNote(strings["tool.icsEmpty"]);
       return;
     }
+    // The download itself, one event per generated file.
+    reportEvent("export", { format: "ics", scope: "today" });
     const blob = new Blob(["\uFEFF" + buildIcs(store.meds)], { type: "text/calendar;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
@@ -391,6 +409,7 @@ export function MedScheduleTool({ strings, heading, hint }: { strings: UiStrings
       return;
     }
     setReport({ day: `${shortDate(days[0])} 至 ${shortDate(days[days.length - 1])}`, rows, taken, skipped, total });
+    reportEvent("export", { format: "print", scope: "history" });
     setNote(strings["tool.reportPrinted"]);
     window.setTimeout(() => window.print(), 120);
   };
