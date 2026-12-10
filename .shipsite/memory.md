@@ -22,6 +22,7 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
+- 2026-12-10 · 导出埋点（export）在真机浏览器上端到端已验证：Playwright 走完排表→下载 .ics / 打印，D1 里 ics+print 的 export 行都落库（preview 库 2026-12-10 07:57/08:02 四条）。QA 那轮「后台没有 export」是因为 QA 会话从未触发下载处理器（D1 里连 export 的 POST 都没有，只有 page_view/task_start/tool_use），不是代码 — why: post-launch 平台记录「下载为何没被记下来」；两轮排查确认埋点正常、复现不出缺陷，下一轮 QA 或修复不必重查代码。 (from run_046c7262-7f6)
 - 2026-12-10 · 工具的「开始/下载」埋点已补：task_start（每次排表提交成功时发，带 entry_mode/med_count/device_class）与 export（format ics/print）在 MedScheduleTool.tsx 里，写入 D1 shipsite_events；QA 查漏记事件时直接查这张表。 — why: post-launch 检查指出后台只有浏览/完成、缺「开始」「下载」；本轮已修并在 dev Worker 上端到端验证（Playwright 走完工具+下载，D1 出现两行新事件），下一轮不必重学。 (from run_d1e82860-00d)
 - 2026-12-05 · Copy-agent copy can link to pages that don't exist: content/iphone.json shipped with three href="/guide/" links (no such route). Before rendering a new page, hold every href in its copy against lib/site-config.json route — why: This run had to fix three /guide/ hrefs (→ /privacy/, /iphone/#compare) in otherwise-frozen copy; the internal-link check counts nav-invisible dead hrefs as blocking, and a repair that misses one costs a whole QA round. (from run_ca7c1153-4b9)
 - 2026-12-05 · 免费/付费档的记录保留承诺有三处必须一起改：content/pricing.json（免费卡正文 + 对比表"记录保留"格）、lib/plans.ts 的权益行、backend/pay.mjs 的 FREE_LIMITS——/api/pay/plan 的 history_days/history_months 必须和页面文案一致。免费档现在承诺最近 7 天（history_days: 7），完整版 36 个月不动。 — why: 本轮修复 D06（价格页承诺 3 个月、工具只有 7 天历史）：页面文案改了但 backend/pay.mjs 的 facts 还写 history_months: 3，差点漏掉第三处；QA 的 facts 检查按确定性读取比对页面与 /api/pay/plan。 (from run_08ac4227-de9)
