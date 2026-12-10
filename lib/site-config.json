@@ -178,6 +178,17 @@
       "navLabel": "老人提醒设置",
       "lastModified": "2026-12-08",
       "canonical": "/elderly/"
+    },
+    {
+      "path": "/how-it-works/",
+      "contentKey": "how-it-works",
+      "role": "guide",
+      "title": "吃药提醒安全吗：隐私、漏提醒风险与使用边界",
+      "description": "吃药提醒安全吗？这篇讲清提醒工具的定位与边界：药名和提醒时间只留在你自己的手机里、不构成诊疗建议、手机静音关机免打扰会让提醒失效，老人孕妇儿童用药需额外谨慎，并说明数据如何处理、漏提醒时怎么兜底。",
+      "index": true,
+      "navLabel": "安全与隐私",
+      "lastModified": "2026-12-10",
+      "canonical": "/how-it-works/"
     }
   ],
   "nav": [
@@ -192,6 +203,10 @@
     {
       "label": "老人提醒设置",
       "href": "/elderly/"
+    },
+    {
+      "label": "安全与隐私",
+      "href": "/how-it-works/"
     },
     {
       "label": "价格",
