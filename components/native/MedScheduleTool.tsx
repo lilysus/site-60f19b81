@@ -257,7 +257,9 @@ export function MedScheduleTool({ strings, heading, hint }: { strings: UiStrings
       setError(strings["tool.errorMeds"]);
       setLimitHit(true);
       reportEvent("task_error", { reason: "med_limit" });
-      reportEvent("paywall_shown", { where: "med_limit" });
+      // paywall_shown is fired by the selling funnel (lib/shipsite-funnel.js) when the upgrade
+      // card below (data-shipsite-paywall, moment "limit") actually appears — firing it here too
+      // would double-count every display, and the funnel's report carries moment + ref.
       return;
     }
     const picked = times.map((t) => t.trim()).filter(Boolean);
@@ -442,7 +444,7 @@ export function MedScheduleTool({ strings, heading, hint }: { strings: UiStrings
         {error ? <p className="form-error" role="alert" data-tool-error>{error}</p> : null}
 
         {limitHit ? (
-          <aside className="tool-upgrade" data-upgrade data-tool-upgrade aria-labelledby="tool-upgrade-title">
+          <aside className="tool-upgrade" data-upgrade data-tool-upgrade data-shipsite-paywall data-shipsite-moment="limit" aria-labelledby="tool-upgrade-title">
             <div className="tool-upgrade-head">
               <p className="tool-upgrade-title" id="tool-upgrade-title">{strings["tool.upgradeTitle"]}</p>
               <p className="tool-upgrade-price">
@@ -450,7 +452,7 @@ export function MedScheduleTool({ strings, heading, hint }: { strings: UiStrings
                 <span className="tool-upgrade-unit">{strings["tool.upgradeUnit"]}</span>
                 <s className="tool-upgrade-strike">$3.99</s>
               </p>
-              <a className="tool-upgrade-link" href="/pricing/" data-upgrade-link>{strings["tool.upgradeCta"]}</a>
+              <a className="tool-upgrade-link" href="/pricing/" data-upgrade-link data-shipsite-cta data-shipsite-moment="limit">{strings["tool.upgradeCta"]}</a>
             </div>
             <p className="tool-upgrade-sub">{strings["tool.upgradeThen"]}；{strings["tool.upgradeAnnual"]}</p>
             <p className="tool-upgrade-note">{strings["tool.upgradeNote"]}</p>

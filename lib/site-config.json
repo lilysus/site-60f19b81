@@ -1525,6 +1525,7 @@
     }
   ],
   "footerNote": "吃药提醒是独立运营的网页工具，不是医疗器械，与文中提到的药厂、应用或品牌没有隶属或合作关系。提醒可能因系统设置晚到或不到，重要的药请再设一个闹钟。",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1532,6 +1533,5 @@
       "google_sign_in",
       "payment_platform"
     ]
-  },
-  "attribution": false
+  }
 }
