@@ -176,7 +176,7 @@
       "description": "给父母设吃药提醒的完整指南：字要大、步骤要少、铃声要响，用本站工具或手机自带闹钟日历都行，iPhone 与安卓的做法和差别一次讲清，设好陪长辈试一遍。",
       "index": true,
       "navLabel": "老人提醒设置",
-      "lastModified": "2026-12-08",
+      "lastModified": "2026-12-11",
       "canonical": "/elderly/"
     },
     {
@@ -1525,6 +1525,7 @@
     }
   ],
   "footerNote": "吃药提醒是独立运营的网页工具，不是医疗器械，与文中提到的药厂、应用或品牌没有隶属或合作关系。提醒可能因系统设置晚到或不到，重要的药请再设一个闹钟。",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [

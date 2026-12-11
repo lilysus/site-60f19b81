@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { fill, type UiStrings } from "../../lib/ui-strings";
 import { reportPageView } from "../../lib/events";
+import { SiteEvents } from "../SiteEvents";
 import type { SiteConfig } from "../../lib/site-config";
 
 type HeaderProps = {
@@ -39,6 +40,11 @@ export function SiteHeader({ config, strings, currentPath }: HeaderProps) {
 
   return (
     <>
+      {/* The measurement kit's watcher (page_view, task steps, export, the selling funnel's
+          paywall_shown / cta_click): Layout's Header/Footer never mount on a native page, so
+          SiteChrome mounts it here instead. It self-guards, and its page_view is deduped
+          against reportPageView above (the kit's trackSeen drops its own when ours went out). */}
+      <SiteEvents />
       <a className="skip" href="#main">
         {strings["nav.skip"]}
       </a>
