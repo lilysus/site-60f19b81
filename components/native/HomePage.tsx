@@ -5,7 +5,7 @@ import { siteStringsFor } from "../../lib/page-strings";
 import type { UiStrings } from "../../lib/ui-strings";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { MedScheduleTool } from "./MedScheduleTool";
-import { FaqList, Inline, TableBlock } from "./PageBits";
+import { FaqList, Inline, SideTable, TableBlock, type SideAside } from "./PageBits";
 
 type Props = { route: Route; content: PageContent; config: SiteConfig };
 type Section = PageContent["sections"][number];
@@ -153,6 +153,7 @@ export default function HomePage({ content, config }: Props) {
   const strings = siteStringsFor(config.language);
   const sections = content.sections;
   const faq = content.faq ?? [];
+  const faqAside = (content as unknown as { faqAside?: SideAside }).faqAside;
   const ctas = content.ctas ?? [];
   const toTool = ctas[0];
   const toPricing = ctas.find((cta) => cta.href === "/pricing/");
@@ -220,7 +221,10 @@ export default function HomePage({ content, config }: Props) {
                     <div className="section-head">
                       <h2 id="faq-title">{strings["site.faqTitle"]}</h2>
                     </div>
-                    <FaqList faq={faq} />
+                    <div className="intro-grid">
+                      <FaqList faq={faq} />
+                      <SideTable aside={faqAside} />
+                    </div>
                   </div>
                 </section>
               ) : null}

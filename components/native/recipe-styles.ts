@@ -479,7 +479,7 @@ main{display:block}
 .aside-card h2{font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-size:19px;font-weight:600;margin:0 0 10px;color:#f1ede2}
 .aside-card p{margin:0 0 10px;color:#cfe0d6;font-size:16px;line-height:1.75}
 .aside-card .media{margin-top:16px}
-.steps{list-style:none;counter-reset:step;margin:18px 0 0;padding:0;display:grid;gap:16px;max-width:44em}
+.steps{list-style:none;counter-reset:step;margin:18px 0 0;padding:0;display:grid;gap:16px;max-width:48em}
 .steps li{counter-increment:step;position:relative;padding-left:42px;color:#cfe0d6;font-size:16px;line-height:1.8}
 .steps li::before{content:counter(step);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:#f2b33d;color:#14332e;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}
 .steps strong{display:block;color:#f1ede2;font-size:17px;margin-bottom:2px}
@@ -528,7 +528,8 @@ main{display:block}
 .hero-grid,.split,.contact-grid,.plan-grid,.tool-card,.hero-copy,.hero-tool,.med-form,.row-2,.time-row,.field{min-width:0}
 .hero-limit{line-height:1.7;max-width:34em}
 .section-intro{margin-top:0}
-.lead,.page-head .lead,.section-head .body,.section>.body,.section .body,.doc-head p,.doc-body p,.doc-body ul,.doc-body ol,.items,.steps,.fact-list{max-width:min(100%,var(--measure))}
+.section-head .body,.section>.body,.section .body,.doc-head p,.doc-body p,.doc-body ul,.doc-body ol,.items,.steps,.fact-list{max-width:min(100%,var(--measure))}
+.lead,.page-head .lead{max-width:min(100%,880px);text-wrap:balance}
 .final-band{background:#1a3f38;padding-block:clamp(32px,5vw,60px);margin-top:clamp(36px,5vw,64px)}
 .final-band h2,.final-band p{max-width:min(100%,var(--measure))}
 .final{padding-block:clamp(28px,4vw,40px);padding-inline:0;background:transparent;margin:0;border:0}
@@ -557,6 +558,13 @@ main{display:block}
 .intro-grid{display:grid;grid-template-columns:minmax(0,var(--measure)) minmax(0,1fr);gap:clamp(24px,3.4vw,56px);align-items:start}
 .intro-side{display:grid;gap:10px;align-content:start;justify-items:start;padding:clamp(18px,2.2vw,26px);background:#1a3f38;border-radius:var(--radius-card)}
 .intro-side p{margin:0;max-width:34ch;color:#dfe8dc;font-size:16px;line-height:1.7}
+/* a quick-reference table the eye can land on, beside the method prose */
+.side-table{width:100%;margin:2px 0 0;border-collapse:collapse;font-size:15px;line-height:1.65;text-align:left}
+.side-table th,.side-table td{padding:9px 2px;border-top:1px solid rgba(241,237,226,.16);vertical-align:top}
+.side-table tbody tr:first-child th,.side-table tbody tr:first-child td{border-top:0}
+.side-table th{color:#8fbfa8;font-weight:600;white-space:nowrap;padding-right:12px}
+.side-table td{color:#dfe8dc}
+.side-table caption{caption-side:top;text-align:left;color:#f1ede2;font-weight:600;font-size:16px;padding:0 0 4px}
 .updated-line{display:flex;flex-wrap:wrap;gap:4px;margin:14px 0 0;color:#a9c9b8;font-size:15px;line-height:1.6}
 @media (max-width:980px){.intro-grid{grid-template-columns:minmax(0,1fr)}}
 .tool-example-row{margin:6px 0 0}

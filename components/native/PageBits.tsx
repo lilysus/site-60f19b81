@@ -116,6 +116,42 @@ export function UpdatedLine({ strings }: { strings: UiStrings }) {
   );
 }
 
+// A compact reference table set beside a page's or section's prose in
+// .intro-grid: the boundary between plans (home FAQ), a method's quick facts
+// (iPhone guide) or a worked example (pricing guide). Rows are [label, value].
+export type SideAside = {
+  caption?: string;
+  rows?: string[][];
+  linkHref?: string;
+  linkLabel?: string;
+};
+
+export function SideTable({ aside }: { aside?: SideAside }) {
+  if (!aside || !aside.rows?.length) return null;
+  return (
+    <aside className="intro-side">
+      <table className="side-table">
+        {aside.caption ? <caption>{aside.caption}</caption> : null}
+        <tbody>
+          {aside.rows.map((row, rowIndex) => (
+            <tr key={rowIndex}>
+              <th scope="row">{row[0]}</th>
+              <td>
+                <Inline text={row[1] ?? ""} />
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {aside.linkHref ? (
+        <a className="qlink" href={aside.linkHref}>
+          {aside.linkLabel ?? aside.linkHref}
+        </a>
+      ) : null}
+    </aside>
+  );
+}
+
 export function FaqList({ faq }: { faq: Array<{ question: string; answer: string }> }) {
   if (!faq.length) return null;
   return (

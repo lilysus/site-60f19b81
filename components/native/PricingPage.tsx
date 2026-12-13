@@ -3,7 +3,7 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 import { siteStringsFor } from "../../lib/page-strings";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import PricingPlans from "./PricingPlans";
-import { FaqList, Inline, TableBlock } from "./PageBits";
+import { FaqList, Inline, SideTable, TableBlock, type SideAside } from "./PageBits";
 
 type Props = { route: Route; content: PageContent; config: SiteConfig };
 type Section = PageContent["sections"][number];
@@ -100,14 +100,17 @@ export default function PricingPage({ content, config }: Props) {
                       <Inline text={section.body} />
                     </p>
                   </div>
-                  <ol className="steps">
-                    {items.map((item, index) => (
-                      <li key={index}>
-                        {item.title ? <strong>{item.title}</strong> : null}
-                        <Inline text={item.body} />
-                      </li>
-                    ))}
-                  </ol>
+                  <div className="intro-grid">
+                    <ol className="steps">
+                      {items.map((item, index) => (
+                        <li key={index}>
+                          {item.title ? <strong>{item.title}</strong> : null}
+                          <Inline text={item.body} />
+                        </li>
+                      ))}
+                    </ol>
+                    <SideTable aside={(section as unknown as { aside?: SideAside }).aside} />
+                  </div>
                 </div>
               </section>
             );

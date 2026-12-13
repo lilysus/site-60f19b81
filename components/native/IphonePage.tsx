@@ -2,7 +2,7 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 import type { PageContent } from "../../lib/content";
 import { siteStringsFor } from "../../lib/page-strings";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
-import { FaqList, Inline } from "./PageBits";
+import { FaqList, Inline, SideTable, TableBlock, type SideAside } from "./PageBits";
 
 type Props = { route: Route; content: PageContent; config: SiteConfig };
 type Section = PageContent["sections"][number];
@@ -63,17 +63,49 @@ export default function IphonePage({ route, content, config }: Props) {
           {content.sections.map((section) => {
             const items = itemsOf(section);
             const asSteps = STEP_SECTIONS.has(section.id);
+            const table = (section as unknown as { table?: unknown }).table;
+            const aside = (section as unknown as { aside?: SideAside }).aside;
+            const body = (
+              <>
+                <h2 id={`${section.id}-title`}>{section.title}</h2>
+                <p className="body">
+                  <Inline text={section.body} />
+                </p>
+              </>
+            );
             return (
               <section className="section" id={section.id} aria-labelledby={`${section.id}-title`} key={section.id}>
-                <div className={"wrap contact-split" + (items.length ? "" : " contact-split--single")}>
-                  <div className="contact-lead">
-                    <h2 id={`${section.id}-title`}>{section.title}</h2>
-                    <p className="body">
-                      <Inline text={section.body} />
-                    </p>
-                  </div>
-                  {items.length ? (
-                    asSteps ? (
+                <div className="wrap">
+                  <div className="section-head">{body}</div>
+                  {table ? (
+                    <TableBlock table={table} strings={strings} />
+                  ) : items.length ? (
+                    aside ? (
+                      <div className="intro-grid">
+                        {asSteps ? (
+                          <ol className="steps">
+                            {items.map((item, index) => (
+                              <li key={index}>
+                                <strong>{item.title}</strong>
+                                <Inline text={item.body} />
+                              </li>
+                            ))}
+                          </ol>
+                        ) : (
+                          <ul className="contact-cards">
+                            {items.map((item, index) => (
+                              <li key={index}>
+                                {item.title ? <h3>{item.title}</h3> : null}
+                                <p>
+                                  <Inline text={item.body} />
+                                </p>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                        <SideTable aside={aside} />
+                      </div>
+                    ) : asSteps ? (
                       <ol className="steps">
                         {items.map((item, index) => (
                           <li key={index}>
