@@ -376,7 +376,7 @@ main{display:block}
 
 /* ---------- Page compositions ---------- */
 main{display:block}
-.page-head{padding:clamp(24px,4vw,44px) 0 0}
+.page-head{padding:clamp(24px,4vw,44px) 0 clamp(32px,4.5vw,56px)}
 .page-head h1{font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-size:clamp(30px,4.2vw,46px);line-height:1.28;font-weight:700;color:#f1ede2;max-width:22em;text-wrap:balance;margin:0}
 .page-head .lead{max-width:44em;margin:14px 0 0;color:#cfe0d6;font-size:18px;line-height:1.8;text-wrap:pretty}
 .trust-line{margin:14px 0 0;color:#8fbfa8;font-size:15px;line-height:1.7}
