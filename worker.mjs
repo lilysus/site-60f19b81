@@ -110,10 +110,47 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// Public hashed stylesheets survive a deploy boundary. Next rehashes its CSS on
+// every build, so a page cached on a visitor's device can ask for a stylesheet
+// the new asset directory no longer has; the assets layer then 404s it and the
+// page renders unstyled until a hard reload. This helper keeps, in the edge
+// Cache API, the exact public hashed CSS this worker itself served with a 200,
+// and — on a production 404 of a public hashed stylesheet and nothing else —
+// hands back that exact cached response. It never invents content: only a
+// response this worker cached (X-Shipsite-Style: 1, text/css) is restored, and
+// the restore is exact, keyed by the full requested URL. Everything else —
+// preview builds, non-GET, query strings, authenticated or ranged requests,
+// non-CSS assets, and every 200 — flows through untouched. Caching is
+// fire-and-forget through ctx.waitUntil and never blocks or alters delivery.
+// Must stay behavior-identical to retainedStyle in the current Shipsite
+// starter's worker.
+export async function retainedStyle(request, response, env, ctx) {
+  const url = new URL(request.url);
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || request.method !== "GET" || url.search ||
+      request.headers.has("Authorization") || request.headers.has("Range") ||
+      !/^\/(?:_next\/static\/(?:chunks|css)|__shipsite\/static)\/(?:recipe\.)?[a-z0-9_-]{8,}\.css$/i.test(url.pathname)) return response;
+  try {
+    const cache = globalThis.caches?.default;
+    if (!cache) return response;
+    if (response.status === 404) {
+      const old = await cache.match(url.href);
+      if (old?.status === 200 && old.headers.get("X-Shipsite-Style") === "1" && /^text\/css\b/i.test(old.headers.get("Content-Type"))) return old;
+    }
+    if (ctx?.waitUntil && response.status === 200 && /^text\/css\b/i.test(response.headers.get("Content-Type")) &&
+        !response.headers.has("Set-Cookie") && !/private|no-store/i.test(response.headers.get("Cache-Control"))) {
+      const copy = new Response(response.clone().body, { headers: {
+        "Content-Type": "text/css; charset=utf-8", "Cache-Control": "public, max-age=2592000, immutable", "X-Shipsite-Style": "1",
+      } });
+      ctx.waitUntil(cache.put(url.href, copy).catch(() => {}));
+    }
+  } catch { /* Cache availability never blocks asset delivery. */ }
+  return response;
+}
+
 import { handleApi } from "./backend/api.mjs";
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     // The site's own API (sign-in, schedule, dose log, report, family, contact,
@@ -130,7 +167,7 @@ export default {
       if (env.SHIPSITE_ENVIRONMENT !== "production") apiHeaders.set("X-Robots-Tag", "noindex, nofollow");
       return new Response(apiResponse.body, { status: apiResponse.status, statusText: apiResponse.statusText, headers: apiHeaders });
     }
-    const response = await env.ASSETS.fetch(request);
+    const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
