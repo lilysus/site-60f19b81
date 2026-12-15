@@ -10,7 +10,7 @@ export const recipeStyles = String.raw`
   --serif:"Noto Serif SC","Songti SC","STSong","SimSun",Georgia,serif;
   --sans:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
   --step-1:13.5px; --step-2:17px; --step-3:20px; --step-4:30px; --step-5:clamp(30px,3.2vw,42px);
-  --space-1:6px; --space-2:10px; --space-3:14px; --space-4:20px; --space-5:28px; --space-6:40px; --space-7:56px; --space-8:80px;
+  --space-1:6px; --space-2:10px; --space-3:14px; --space-4:20px; --space-5:28px; --space-6:40px; --space-7:56px; --space-8:80px; --space-section:clamp(32px,4.5vw,56px);
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -272,7 +272,7 @@ main{display:block}
 .doc-index h2{font-family:var(--sans);font-size:13.5px;color:var(--muted);font-weight:600;margin-bottom:6px}
 .doc-index a{display:block;padding:7px 10px;border-radius:8px;text-decoration:none;font-size:14px;color:var(--paper);line-height:1.4}
 .doc-index a:hover{background:var(--surface)}
-.doc-body{min-width:0;display:grid;gap:var(--space-6)}
+.doc-body{min-width:0;display:grid;gap:0}
 .doc-body section{scroll-margin-top:20px}
 .doc-body h2{font-size:var(--step-4);margin-bottom:var(--space-3)}
 .doc-body p{color:var(--paper);line-height:1.8}
@@ -376,11 +376,11 @@ main{display:block}
 
 /* ---------- Page compositions ---------- */
 main{display:block}
-.page-head{padding:clamp(24px,4vw,44px) 0 clamp(32px,4.5vw,56px)}
+.page-head{padding:clamp(24px,4vw,44px) 0 var(--space-section)}
 .page-head h1{font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-size:clamp(30px,4.2vw,46px);line-height:1.28;font-weight:700;color:#f1ede2;max-width:22em;text-wrap:balance;margin:0}
 .page-head .lead{max-width:44em;margin:14px 0 0;color:#cfe0d6;font-size:18px;line-height:1.8;text-wrap:pretty}
 .trust-line{margin:14px 0 0;color:#8fbfa8;font-size:15px;line-height:1.7}
-.section{padding:clamp(32px,4.5vw,56px) 0}
+.section{padding:var(--space-section) 0}
 .section-head{max-width:44em}
 .section h2{font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-size:clamp(23px,2.6vw,30px);line-height:1.35;font-weight:600;color:#f1ede2;margin:0;text-wrap:balance}
 .section .body{max-width:44em;margin:12px 0 0;color:#dfe8dc;font-size:17px;line-height:1.85;text-wrap:pretty}
@@ -491,7 +491,7 @@ main{display:block}
 .doc-index a{display:flex;align-items:center;min-height:38px;padding:6px 10px;border-radius:8px;color:#cfe0d6;text-decoration:none;line-height:1.5}
 .doc-index a:hover{background:#1e473f;color:#f1ede2}
 .doc-body{max-width:44em}
-.doc-body section{margin:0 0 clamp(28px,4vw,40px)}
+.doc-body section{margin:0;padding:var(--space-section) 0}
 .doc-body h2{font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-size:var(--step-4);font-weight:600;line-height:1.4;margin:0 0 10px;color:#f1ede2;text-wrap:balance}
 .doc-body p{margin:0 0 12px;color:#dfe8dc;font-size:17px;line-height:1.85;text-wrap:pretty}
 .doc-body h3{font-size:17px;font-weight:600;margin:18px 0 6px;color:#f1ede2}
@@ -532,7 +532,7 @@ main{display:block}
 .lead,.page-head .lead{max-width:min(100%,880px);text-wrap:balance}
 .final-band{background:#1a3f38;padding-block:clamp(32px,5vw,60px);margin-top:clamp(36px,5vw,64px)}
 .final-band h2,.final-band p{max-width:min(100%,var(--measure))}
-.final{padding-block:clamp(28px,4vw,40px);padding-inline:0;background:transparent;margin:0;border:0}
+.final{padding-block:0;padding-inline:0;background:transparent;margin:0;border:0}
 .final .final-cta{margin-top:14px}
 @media (max-width:900px){
   .hero-grid{grid-template-columns:minmax(0,1fr)}
