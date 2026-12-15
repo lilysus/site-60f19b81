@@ -125,7 +125,8 @@ export default function HowItWorksPage({ route, content, config }: Props) {
                   </div>
                   <p className="related-line">
                     按设备一步步设提醒的，看<a className="inline-link" href="/iphone/">iPhone 设置指南</a>；替家里老人设的，看
-                    <a className="inline-link" href="/elderly/">老人提醒设置指南</a>。
+                    <a className="inline-link" href="/elderly/">老人提醒设置指南</a>；每天吃完怎么记的，看
+                    <a className="inline-link" href="/record/">用药记录指南</a>。
                   </p>
                 </div>
               </div>

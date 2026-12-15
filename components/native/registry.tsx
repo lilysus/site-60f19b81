@@ -9,6 +9,7 @@ import ContactPage from "./ContactPage";
 import IphonePage from "./IphonePage";
 import HowItWorksPage from "./HowItWorksPage";
 import ElderlyPage from "./ElderlyPage";
+import RecordPage from "./RecordPage";
 import PricingPage from "./PricingPage";
 import PrivacyPage from "./PrivacyPage";
 import TermsPage from "./TermsPage";
@@ -27,6 +28,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/contact/": ContactPage,
   "/elderly/": ElderlyPage,
+  "/record/": RecordPage,
   "/iphone/": IphonePage,
   "/how-it-works/": HowItWorksPage,
   "/pricing/": PricingPage,

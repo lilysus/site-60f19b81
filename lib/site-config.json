@@ -189,6 +189,17 @@
       "navLabel": "安全与隐私",
       "lastModified": "2026-12-10",
       "canonical": "/how-it-works/"
+    },
+    {
+      "path": "/record/",
+      "contentKey": "record",
+      "role": "guide",
+      "title": "用药记录怎么做：避免漏服和重复的记录方法",
+      "description": "怎么记录每天的吃药情况才不漏：每天记下药名、剂量、时间和已吃或跳过，对比手写本、手机备忘录、日历三种记法怎么选，再用免安装 App 的网页工具把每次吃药导进系统日历，到点响、点一下留痕，避免漏服和重复，记录默认留在本机，复诊时也说得清。",
+      "index": true,
+      "navLabel": "用药记录",
+      "lastModified": "2026-12-15",
+      "canonical": "/record/"
     }
   ],
   "nav": [
@@ -203,6 +214,10 @@
     {
       "label": "老人提醒设置",
       "href": "/elderly/"
+    },
+    {
+      "label": "用药记录",
+      "href": "/record/"
     },
     {
       "label": "安全与隐私",

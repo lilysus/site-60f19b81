@@ -123,6 +123,9 @@ export default function ElderlyPage({ route, content, config }: Props) {
                       </a>
                     ))}
                   </div>
+                  <p className="related-line">
+                    每天吃完怎么记、避免漏服和重复的，看<a className="inline-link" href="/record/">用药记录指南</a>。
+                  </p>
                 </div>
               </div>
             </section>
