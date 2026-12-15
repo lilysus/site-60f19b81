@@ -116,6 +116,9 @@ export default function HowItWorksPage({ route, content, config }: Props) {
               <div className="wrap">
                 <div className="final">
                   <h2 id="hiw-final-title">{strings["site.toolVerb"]}</h2>
+                  <p className="body">
+                    一步就够：打开<a className="inline-link" href="/#tool">首页的提醒工具</a>，填药名、剂量和每天吃药的时间，点「排好今天的药」，今天的表就按钟点排好——数据只留在你自己的手机里。
+                  </p>
                   <div className="cta-row final-cta">
                     {ctas.map((cta) => (
                       <a key={cta.href} className={"btn " + (cta.primary ? "btn-primary" : "btn-secondary")} href={cta.href}>
